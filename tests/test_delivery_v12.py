@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
+import httpx
 from fastapi.testclient import TestClient
 from httpx2 import MockTransport, Response
 from openai import DefaultHttpx2Client, OpenAI
@@ -190,8 +191,13 @@ class DeliveryTests(unittest.TestCase):
             ui.run()
             call.assert_called_once_with(SCENARIOS["模拟实验分析"])
 
-        with patch.dict(os.environ, {"DBAGENT_API_URL": "http://127.0.0.1:1"}):
-            self.assertIn("无法连接", fetch("问答")["error"])
+        for exception, message in (
+            (httpx.ConnectError, "无法连接"),
+            (httpx.ConnectTimeout, "等待响应超时"),
+        ):
+            with self.subTest(exception=exception.__name__):
+                with patch("streamlit_app.httpx.Client.post", side_effect=exception("offline test")):
+                    self.assertIn(message, fetch("问答")["error"])
 
 
 if __name__ == "__main__":
