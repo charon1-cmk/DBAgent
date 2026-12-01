@@ -1,0 +1,16 @@
+﻿dataset_rows,selectivity_pct,matched_rows,sum_amount_cents,results_equal,p50_indexed_over_unindexed,without_index_plan,without_index_p50_ms,without_index_p95_ms,with_index_plan,with_index_p50_ms,with_index_p95_ms
+100000,0.01,10,950006,True,0.0064872707791555516,SCAN orders,3.3598875,4.810822,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.0217965,0.072928
+100000,0.1,100,9915970,True,0.025780707747084255,SCAN orders,3.297873,3.904779,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.0850215,0.160359
+100000,1.0,1000,102144654,True,0.15124867516475038,SCAN orders,3.483452,3.939281,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.5268675,0.713702
+100000,10.0,10000,1012141877,True,0.9329084881342415,SCAN orders,4.002399,4.265596,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),3.733872,4.093188
+100000,100.0,100000,10044328414,True,6.472640610682006,SCAN orders,5.7810775,6.338185,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),37.418837,38.718462
+500000,0.01,50,4415436,True,0.0017441518335804761,SCAN orders,16.1522635,17.208091,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.028172,0.071288
+500000,0.1,500,49134063,True,0.013033997469509912,SCAN orders,15.961335,17.146765,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.20804,0.281387
+500000,1.0,5000,499026572,True,0.14381011360563972,SCAN orders,15.97808,17.54267,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),2.2978095,2.641711
+500000,10.0,50000,4981898601,True,1.362322751775671,SCAN orders,17.63981,19.575521,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),24.0311145,26.958494
+500000,100.0,500000,50067278122,True,9.695666925054603,SCAN orders,27.9315155,30.051265,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),270.814671,299.728987
+1000000,0.01,100,10054685,True,0.0021880207111795464,SCAN orders,31.1061955,32.448309,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.068061,0.121797
+1000000,0.1,1000,100574408,True,0.014558272346986282,SCAN orders,31.127732,32.58701,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),0.453166,0.612193
+1000000,1.0,10000,1011112038,True,0.1656950687228125,SCAN orders,30.6746395,32.094815,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),5.0826365,5.843809
+1000000,10.0,100000,10002296619,True,1.4602760248769768,SCAN orders,35.8886855,37.851603,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),52.407387,54.042872
+1000000,100.0,1000000,100093698929,True,10.44149699583203,SCAN orders,50.334569,52.682853,SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?),525.568251,565.605267

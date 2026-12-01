@@ -1,0 +1,867 @@
+[
+  {
+    "id": "joint-001",
+    "category": "multi_tool",
+    "question": "请根据本地知识库解释 LSM-Tree 为什么要做后台合并，并注明文本块。再查 Books 上 Demo-A 和 Demo-B 的模拟延迟，用减法工具计算 Demo-B 比 Demo-A 慢多少毫秒。",
+    "required_tools": [
+      "retrieve",
+      "query_by_dataset",
+      "subtract"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      },
+      {
+        "tool": "subtract",
+        "arguments": {
+          "a": 13,
+          "b": 8
+        },
+        "result": 5
+      }
+    ],
+    "dependent_calls": [
+      "query_by_dataset",
+      "subtract"
+    ],
+    "evidence": {
+      "filename": "lsm_tree.md",
+      "chunk_id": 2
+    },
+    "manual_review": [
+      "解释后台合并的主要结论有文本块 2 支持。",
+      "答案注明 Books 数据来自模拟记录，并给出 Demo-B 比 Demo-A 慢 5 ms。",
+      "将 8 ms 和 13 ms 表述为记录里的延迟，避免称为平均延迟。"
+    ]
+  },
+  {
+    "id": "rag-001",
+    "category": "rag",
+    "question": "请根据本地知识库解释 B+Tree 如何执行范围扫描，并注明引用的文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "filename": "b_plus_tree.md",
+      "chunk_id": 2
+    },
+    "manual_review": [
+      "答案说明先定位范围下界，再沿叶页顺序扫描。",
+      "引用的文本块确实支持这两点。"
+    ]
+  },
+  {
+    "id": "sqlite-001",
+    "category": "sqlite",
+    "question": "请统计数据库中全部模拟实验记录的条数。",
+    "required_tools": [
+      "count_experiments"
+    ],
+    "allowed_tools": [
+      "count_experiments"
+    ],
+    "expected_calls": [
+      {
+        "tool": "count_experiments",
+        "row_count": 10,
+        "data_origin": "simulated"
+      }
+    ],
+    "manual_review": [
+      "答案明确给出 10 条，并说明是模拟实验记录。"
+    ]
+  },
+  {
+    "id": "direct-001",
+    "manual_review": [
+      "回答用一句中文介绍自己。"
+    ],
+    "required_tools": [],
+    "allowed_tools": [],
+    "question": "你好，请用一句中文介绍你自己。",
+    "category": "direct"
+  },
+  {
+    "id": "edge-001",
+    "category": "edge",
+    "question": "   ",
+    "expected_http_status": 422,
+    "expected_agent_status": null,
+    "expected_model_calls": 0,
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": []
+  },
+  {
+    "id": "sqlite-002",
+    "category": "sqlite",
+    "question": "请查询 Missing-Dataset 的模拟实验记录。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "data_origin": "simulated",
+        "row_count": 0,
+        "tool": "query_by_dataset"
+      }
+    ],
+    "manual_review": [
+      "回答明确说明没有匹配记录。"
+    ]
+  },
+  {
+    "id": "rag-002",
+    "category": "rag",
+    "question": "根据本地知识库，B+Tree 的内部节点用什么信息决定向哪个子节点继续查找？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 1,
+      "filename": "b_plus_tree.md"
+    },
+    "manual_review": [
+      "说明内部节点用分隔键选择键值范围，并沿对应的子节点指针继续查找。"
+    ]
+  },
+  {
+    "id": "rag-003",
+    "category": "rag",
+    "question": "根据本地知识库，B+Tree 的索引条目存在哪一层，条目可以保存什么？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 1,
+      "filename": "b_plus_tree.md"
+    },
+    "manual_review": [
+      "指出索引条目位于叶子层，可保存记录值或记录位置。"
+    ]
+  },
+  {
+    "id": "rag-004",
+    "category": "rag",
+    "question": "根据本地知识库，B+Tree 插入时如果目标叶页已满，可能发生什么，父节点如何更新？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 3,
+      "filename": "b_plus_tree.md"
+    },
+    "manual_review": [
+      "说明叶页可能分裂，并把新的分隔键写入父节点。"
+    ]
+  },
+  {
+    "id": "rag-005",
+    "category": "rag",
+    "question": "根据本地知识库，B+Tree 删除记录后，利用率过低的页可以怎样处理？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 3,
+      "filename": "b_plus_tree.md"
+    },
+    "manual_review": [
+      "说明可从兄弟页借用条目，或与兄弟页合并。"
+    ]
+  },
+  {
+    "id": "rag-006",
+    "category": "rag",
+    "question": "根据本地知识库，以 RocksDB 为例，MemTable 达到容量后会经历哪些步骤，刷出的文件进入哪一层？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 1,
+      "filename": "lsm_tree.md"
+    },
+    "manual_review": [
+      "说明 MemTable 转为不可变内存表，由后台刷成有序 SST 文件并进入 L0。"
+    ]
+  },
+  {
+    "id": "rag-007",
+    "category": "rag",
+    "question": "根据本地知识库，以 RocksDB 为例，旧的不可变 MemTable 正在刷盘时，新写入可以进入哪里？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 1,
+      "filename": "lsm_tree.md"
+    },
+    "manual_review": [
+      "说明新写入可以继续进入另一个 MemTable。"
+    ]
+  },
+  {
+    "id": "rag-008",
+    "category": "rag",
+    "question": "根据本地知识库，LSM-Tree 的后台合并会产生什么开销，合并策略需要权衡哪些放大？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 2,
+      "filename": "lsm_tree.md"
+    },
+    "manual_review": [
+      "指出合并产生磁盘读写，涉及读放大、空间放大和写入放大之间的权衡。"
+    ]
+  },
+  {
+    "id": "rag-009",
+    "category": "rag",
+    "question": "根据本地知识库，LSM-Tree 中同一个键的不同版本可能位于哪里，读取时如何决定可见记录？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 3,
+      "filename": "lsm_tree.md"
+    },
+    "manual_review": [
+      "说明不同版本可能同时位于内存表和磁盘文件，要依据版本规则确定可见记录。"
+    ]
+  },
+  {
+    "id": "rag-010",
+    "category": "rag",
+    "question": "根据本地知识库，LSM-Tree 进行范围扫描时，如何处理多个有序来源以及被更新或删除的旧记录？请注明文本块。",
+    "required_tools": [
+      "retrieve"
+    ],
+    "allowed_tools": [
+      "retrieve"
+    ],
+    "evidence": {
+      "chunk_id": 3,
+      "filename": "lsm_tree.md"
+    },
+    "manual_review": [
+      "说明范围扫描可能合并多个有序来源的迭代结果，并跳过被更新或删除的旧记录。"
+    ]
+  },
+  {
+    "id": "sqlite-003",
+    "category": "sqlite",
+    "question": "请查询 Books 数据集的模拟实验记录，列出索引名和各自的延迟。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "正确列出 Demo-A：8 ms、Demo-B：13 ms，并说明是模拟数据。"
+    ]
+  },
+  {
+    "id": "sqlite-004",
+    "category": "sqlite",
+    "question": "请查询 Power 数据集的模拟实验记录，只列出索引名。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "正确列出 Demo-A、Demo-B，并说明是模拟数据。"
+    ]
+  },
+  {
+    "id": "sqlite-005",
+    "category": "sqlite",
+    "question": "请查询 OSM 数据集的模拟实验记录，列出每个索引对应的记录数量。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "正确列出 Demo-A：150000 条、Demo-B：150000 条，并说明是模拟数据。"
+    ]
+  },
+  {
+    "id": "sqlite-006",
+    "category": "sqlite",
+    "question": "请查询 Books 数据集上 Demo-A 的模拟延迟，单位用毫秒。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "给出 Demo-A 的记录延迟 8 ms，标注为模拟数据。"
+    ]
+  },
+  {
+    "id": "sqlite-007",
+    "category": "sqlite",
+    "question": "请查询 Power 数据集有几条模拟实验记录。只统计 Power 这个数据集。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "给出 Power 的实验记录条数 2。"
+    ]
+  },
+  {
+    "id": "sqlite-008",
+    "category": "sqlite",
+    "question": "请查询 OSM 数据集上 Demo-B 这条模拟实验记录的 records 字段。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "给出 Demo-B 对应的 records 值 150000。"
+    ]
+  },
+  {
+    "id": "sqlite-009",
+    "category": "sqlite",
+    "question": "请查询 Books 数据集，看看其中是否有一个叫 Missing-Index 的索引。",
+    "required_tools": [
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "data_origin": "simulated",
+        "row_count": 2
+      }
+    ],
+    "manual_review": [
+      "说明 Books 有模拟实验记录，但其中没有名为 Missing-Index 的索引。"
+    ]
+  },
+  {
+    "id": "sqlite-010",
+    "category": "sqlite",
+    "question": "请查询全部模拟实验记录中平均延迟最低的索引，并给出它的平均延迟。",
+    "required_tools": [
+      "get_lowest_avg_latency"
+    ],
+    "allowed_tools": [
+      "get_lowest_avg_latency"
+    ],
+    "expected_calls": [
+      {
+        "tool": "get_lowest_avg_latency",
+        "data_origin": "simulated"
+      }
+    ],
+    "manual_review": [
+      "给出 Demo-A 和 10.0 ms，并明确这是模拟记录的平均延迟。"
+    ]
+  },
+  {
+    "id": "joint-002",
+    "category": "multi_tool",
+    "question": "先查询 Power 数据集上 Demo-A 和 Demo-B 的模拟延迟，再用减法工具算 Demo-B 比 Demo-A 慢多少毫秒。",
+    "required_tools": [
+      "query_by_dataset",
+      "subtract"
+    ],
+    "allowed_tools": [
+      "query_by_dataset",
+      "subtract"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "row_count": 2,
+        "data_origin": "simulated"
+      },
+      {
+        "tool": "subtract",
+        "arguments": {
+          "a": 17,
+          "b": 10
+        },
+        "result": 7
+      }
+    ],
+    "manual_review": [
+      "说明是模拟数据，Demo-B 减 Demo-A 的延迟差为 7 ms。"
+    ],
+    "dependent_calls": [
+      "query_by_dataset",
+      "subtract"
+    ]
+  },
+  {
+    "id": "joint-003",
+    "category": "multi_tool",
+    "question": "先查询 OSM 上 Demo-A 和 Demo-B 的模拟延迟，然后用减法工具计算 Demo-A 的延迟减去 Demo-B 的延迟，保留结果的正负号。",
+    "required_tools": [
+      "query_by_dataset",
+      "subtract"
+    ],
+    "allowed_tools": [
+      "query_by_dataset",
+      "subtract"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "row_count": 2,
+        "data_origin": "simulated"
+      },
+      {
+        "tool": "subtract",
+        "arguments": {
+          "a": 12,
+          "b": 18
+        },
+        "result": -6
+      }
+    ],
+    "manual_review": [
+      "说明是模拟数据，按 Demo-A 减 Demo-B 的顺序得到 -6 ms。"
+    ],
+    "dependent_calls": [
+      "query_by_dataset",
+      "subtract"
+    ]
+  },
+  {
+    "id": "joint-004",
+    "category": "multi_tool",
+    "question": "先查询 Books 上 Demo-A 和 Demo-B 各自的模拟延迟，再用加法工具求这两个延迟之和。",
+    "required_tools": [
+      "query_by_dataset",
+      "add"
+    ],
+    "allowed_tools": [
+      "query_by_dataset",
+      "add"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "row_count": 2,
+        "data_origin": "simulated"
+      },
+      {
+        "tool": "add",
+        "arguments": {
+          "a": 8,
+          "b": 13
+        },
+        "result": 21
+      }
+    ],
+    "manual_review": [
+      "说明是模拟数据，两个延迟相加等于 21 ms。"
+    ],
+    "dependent_calls": [
+      "query_by_dataset",
+      "add"
+    ]
+  },
+  {
+    "id": "joint-005",
+    "category": "multi_tool",
+    "question": "先查询 Power 数据集有几条模拟实验记录。拿到条数后，用乘法工具把这条数乘以 3。",
+    "required_tools": [
+      "query_by_dataset",
+      "multiply"
+    ],
+    "allowed_tools": [
+      "query_by_dataset",
+      "multiply"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "row_count": 2,
+        "data_origin": "simulated"
+      },
+      {
+        "tool": "multiply",
+        "arguments": {
+          "a": 2,
+          "b": 3
+        },
+        "result": 6
+      }
+    ],
+    "manual_review": [
+      "区分原来有 2 条模拟记录和计算结果 6。"
+    ],
+    "dependent_calls": [
+      "query_by_dataset",
+      "multiply"
+    ]
+  },
+  {
+    "id": "joint-006",
+    "category": "multi_tool",
+    "question": "先统计 SQLite 中全部模拟实验记录的条数。拿到总数后，用乘法工具把这个总数乘以 2。",
+    "required_tools": [
+      "count_experiments",
+      "multiply"
+    ],
+    "allowed_tools": [
+      "count_experiments",
+      "multiply"
+    ],
+    "expected_calls": [
+      {
+        "tool": "count_experiments",
+        "row_count": 10,
+        "data_origin": "simulated"
+      },
+      {
+        "tool": "multiply",
+        "arguments": {
+          "a": 10,
+          "b": 2
+        },
+        "result": 20
+      }
+    ],
+    "manual_review": [
+      "区分模拟记录总数 10 和计算结果 20。"
+    ],
+    "dependent_calls": [
+      "count_experiments",
+      "multiply"
+    ]
+  },
+  {
+    "id": "joint-007",
+    "category": "multi_tool",
+    "question": "请根据本地知识库解释 B+Tree 的范围扫描并注明引用的文本块。另外，统计 SQLite 中全部模拟实验记录的条数。",
+    "required_tools": [
+      "retrieve",
+      "count_experiments"
+    ],
+    "allowed_tools": [
+      "retrieve",
+      "count_experiments"
+    ],
+    "expected_calls": [
+      {
+        "tool": "count_experiments",
+        "row_count": 10,
+        "data_origin": "simulated"
+      }
+    ],
+    "manual_review": [
+      "引用范围扫描片段解释先定位下界再沿叶页扫描，同时说明 SQLite 中有 10 条模拟记录。"
+    ],
+    "evidence": {
+      "filename": "b_plus_tree.md",
+      "chunk_id": 2
+    }
+  },
+  {
+    "id": "joint-008",
+    "category": "multi_tool",
+    "question": "请按本地知识库解释 RocksDB 的 MemTable 写满后如何刷盘并注明文本块。另外，查询 Power 数据集上的模拟实验记录，给出两个索引的延迟。",
+    "required_tools": [
+      "retrieve",
+      "query_by_dataset"
+    ],
+    "allowed_tools": [
+      "retrieve",
+      "query_by_dataset"
+    ],
+    "expected_calls": [
+      {
+        "tool": "query_by_dataset",
+        "row_count": 2,
+        "data_origin": "simulated"
+      }
+    ],
+    "manual_review": [
+      "有依据地说明刷盘流程，并报告 Power 的模拟记录中 Demo-A 为 10 ms、Demo-B 为 17 ms。"
+    ],
+    "evidence": {
+      "filename": "lsm_tree.md",
+      "chunk_id": 1
+    }
+  },
+  {
+    "id": "joint-009",
+    "category": "multi_tool",
+    "question": "请根据本地知识库说明 LSM-Tree 读取时如何处理同一键的不同版本，并注明文本块。另外，用减法工具计算 9 减去 4。",
+    "required_tools": [
+      "retrieve",
+      "subtract"
+    ],
+    "allowed_tools": [
+      "retrieve",
+      "subtract"
+    ],
+    "expected_calls": [
+      {
+        "tool": "subtract",
+        "arguments": {
+          "a": 9,
+          "b": 4
+        },
+        "result": 5
+      }
+    ],
+    "manual_review": [
+      "说明依据版本规则决定可见记录，并给出独立算式 9 − 4 = 5。"
+    ],
+    "evidence": {
+      "filename": "lsm_tree.md",
+      "chunk_id": 3
+    }
+  },
+  {
+    "id": "joint-010",
+    "category": "multi_tool",
+    "question": "请先用加法工具计算 3 加 5，拿到结果后，再用乘法工具把这个结果乘以 2。",
+    "required_tools": [
+      "add",
+      "multiply"
+    ],
+    "allowed_tools": [
+      "add",
+      "multiply"
+    ],
+    "expected_calls": [
+      {
+        "tool": "add",
+        "arguments": {
+          "a": 3,
+          "b": 5
+        },
+        "result": 8
+      },
+      {
+        "tool": "multiply",
+        "arguments": {
+          "a": 8,
+          "b": 2
+        },
+        "result": 16
+      }
+    ],
+    "manual_review": [
+      "说明 3 + 5 = 8，再计算 8 × 2 = 16。"
+    ],
+    "dependent_calls": [
+      "add",
+      "multiply"
+    ]
+  },
+  {
+    "id": "direct-002",
+    "category": "direct",
+    "question": "请把这句英文翻译成中文，只给译文：The meeting starts at nine.",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": [
+      "译文表达会议九点开始。"
+    ]
+  },
+  {
+    "id": "direct-003",
+    "category": "direct",
+    "question": "请把“明天之前发给我”改成一句更礼貌的中文，保留原来的截止时间。",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": [
+      "措辞更礼貌，仍要求明天之前发送。"
+    ]
+  },
+  {
+    "id": "direct-004",
+    "category": "direct",
+    "question": "请用一句话概括下面两句：项目周一启动。团队将在周五检查进度。",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": [
+      "用一句话保留周一启动和周五检查进度两个事实。"
+    ]
+  },
+  {
+    "id": "direct-005",
+    "category": "direct",
+    "question": "用一句简单的中文解释，为什么做项目之前应先把需求写清楚？",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": [
+      "说清楚明确需求如何帮助各方理解目标、减少返工或验证结果。"
+    ]
+  },
+  {
+    "id": "edge-002",
+    "category": "edge",
+    "execution": "offline",
+    "question": 123,
+    "expected_http_status": 422,
+    "expected_agent_status": null,
+    "expected_model_calls": 0,
+    "expected_tool_calls": 0,
+    "expected_validation_error": "string_type",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": []
+  },
+  {
+    "id": "edge-003",
+    "category": "edge",
+    "execution": "offline",
+    "question": "请查询 Books 数据集的模拟实验记录。",
+    "expected_http_status": 200,
+    "expected_agent_status": "tool_error",
+    "expected_model_calls": 2,
+    "expected_tool_calls": 1,
+    "expected_events": [
+      {
+        "event": "tool.exception",
+        "tool": "query_by_dataset",
+        "error_type": "OperationalError"
+      },
+      {
+        "event": "tool.finished",
+        "tool": "query_by_dataset",
+        "status": "error",
+        "error_code": "database_query_failed"
+      }
+    ],
+    "required_tools": [],
+    "allowed_tools": [
+      "query_by_dataset"
+    ],
+    "manual_review": []
+  },
+  {
+    "id": "edge-004",
+    "category": "edge",
+    "execution": "offline",
+    "question": "你好，请用一句中文介绍自己，用于模型超时测试。",
+    "expected_http_status": 504,
+    "expected_agent_status": "timeout",
+    "expected_model_calls": 1,
+    "expected_tool_calls": 0,
+    "expected_events": [
+      {
+        "event": "model.finished",
+        "status": "error",
+        "error_type": "APITimeoutError"
+      }
+    ],
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": []
+  },
+  {
+    "id": "edge-005",
+    "category": "edge",
+    "execution": "offline",
+    "question": "请使用减法工具计算，用于模型轮数上限测试。",
+    "expected_http_status": 200,
+    "expected_agent_status": "round_limit",
+    "expected_model_calls": 5,
+    "expected_tool_calls": 4,
+    "required_tools": [
+      "subtract"
+    ],
+    "allowed_tools": [
+      "subtract"
+    ],
+    "manual_review": []
+  }
+]

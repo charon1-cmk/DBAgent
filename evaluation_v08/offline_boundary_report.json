@@ -1,0 +1,106 @@
+{
+  "execution": "offline",
+  "reports": [
+    {
+      "case_id": "edge-002",
+      "request_id": "03ec8c02-c2c8-4fa4-90b6-fc34e741eda1",
+      "automatic_status": "pass",
+      "checks": {
+        "request_completed": true,
+        "required_tools_seen": true,
+        "model_calls_matched": true,
+        "tool_calls_matched": true,
+        "only_allowed_tools": true,
+        "validation_error_matched": true
+      },
+      "tool_order": [],
+      "model_calls": 0,
+      "tool_calls": 0,
+      "elapsed_ms": 1.21,
+      "manual_review": {
+        "status": "pending",
+        "criteria": []
+      },
+      "http_status": 422
+    },
+    {
+      "case_id": "edge-003",
+      "request_id": "d53e2aeb-c097-41bb-9228-0f1e238010e2",
+      "automatic_status": "pass",
+      "checks": {
+        "request_completed": true,
+        "required_tools_seen": true,
+        "model_calls_matched": true,
+        "tool_calls_matched": true,
+        "expected_events_matched": true,
+        "only_allowed_tools": true
+      },
+      "tool_order": [
+        "query_by_dataset"
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "elapsed_ms": 75.99,
+      "manual_review": {
+        "status": "pending",
+        "criteria": []
+      },
+      "http_status": 200
+    },
+    {
+      "case_id": "edge-004",
+      "request_id": "9648367d-cfff-4e58-a3cb-b788f88cd443",
+      "automatic_status": "pass",
+      "checks": {
+        "request_completed": true,
+        "required_tools_seen": true,
+        "model_calls_matched": true,
+        "tool_calls_matched": true,
+        "expected_events_matched": true,
+        "only_allowed_tools": true
+      },
+      "tool_order": [],
+      "model_calls": 1,
+      "tool_calls": 0,
+      "elapsed_ms": 7.93,
+      "manual_review": {
+        "status": "pending",
+        "criteria": []
+      },
+      "http_status": 504
+    },
+    {
+      "case_id": "edge-005",
+      "request_id": "115c05e1-482e-4ea2-85e7-8fa59db62b72",
+      "automatic_status": "pass",
+      "checks": {
+        "request_completed": true,
+        "required_tools_seen": true,
+        "model_calls_matched": true,
+        "tool_calls_matched": true,
+        "only_allowed_tools": true
+      },
+      "tool_order": [
+        "subtract",
+        "subtract",
+        "subtract",
+        "subtract"
+      ],
+      "model_calls": 5,
+      "tool_calls": 4,
+      "elapsed_ms": 34.77,
+      "manual_review": {
+        "status": "pending",
+        "criteria": []
+      },
+      "http_status": 200
+    }
+  ],
+  "state_isolation": {
+    "status": "pass",
+    "checks": {
+      "two_distinct_request_ids": true,
+      "independent_answers": true
+    }
+  }
+}

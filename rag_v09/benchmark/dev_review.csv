@@ -1,0 +1,45 @@
+﻿case_id,type,question,filename,chunk_id,source_url,excerpt,expected_claim_or_gap,verdict,notes
+dev-01,keyword,B+Tree 的内部节点里保存什么来决定下一层的搜索方向？,b_plus_tree.md,1,https://15445.courses.cs.cmu.edu/spring2026/notes/08-indexes1.pdf,"# B+Tree 的内部节点和叶子
+B+Tree 是有序的平衡树。内部节点存储分隔键和子节点指针，用于选择下一层的搜索范围。记录对应的索引条目按键排序并保存在叶子层。叶子条目可以保存记录值或记录位置，具体取决于数据库的存储组织。",分隔键决定搜索范围，子节点指针指向下一层。,,
+dev-02,paraphrase,树索引的最底下一页已经塞满了，但还要插入新键，可能怎样腾出位置并让上层找到新页？,b_plus_tree.md,3,https://15445.courses.cs.cmu.edu/spring2026/notes/08-indexes1.pdf,"## B+Tree 的插入和删除
+插入时先定位叶节点，再按键的顺序写入。页满时可能分裂并把新的分隔键写入父节点。删除后，利用率过低的页可能向兄弟页借条目，或与兄弟页合并。",叶页可能分裂，并把新的分隔键写入父节点。,,
+dev-03,bilingual,Learned index 用 CDF 怎么把一个 key 映射到候选位置？,learned_index.md,1,https://arxiv.org/abs/1712.01208,"# Learned Index 怎样预测位置
+学习索引利用有序键的分布，训练一个模型从键预测它在有序数组中的位置。这可以理解为近似键的累积分布函数 CDF，再把归一化的累积比例换算为记录位置。模型的输出通常是候选位置。",用模型近似键的累积分布，把归一化累积比例换算成候选位置。,,
+dev-04,similar,模型给出预测位置以后，为什么还要比较真实键？这两个步骤各负责什么？,learned_index.md,2,https://arxiv.org/abs/1712.01208,"## 学习索引怎样处理预测误差
+预测位置可能偏离真实位置。具有已知误差界的实现可以在覆盖真实位置的候选区间内比较实际键，例如用二分搜索找到第一个不小于查询键的记录。预测用于缩小搜索范围，真实键比较用于确定查询结果。",预测缩小搜索范围，区间内的真实键比较确定结果。,,
+dev-05,multi_evidence,对一个闭区间做范围查询，B+Tree 和用有序数组的 learned index 分别怎样找到起点并继续扫描？,b_plus_tree.md,2,https://15445.courses.cs.cmu.edu/spring2026/notes/08-indexes1.pdf,"## B+Tree 的范围扫描
+查找一个键区间时，B+Tree 先从根下降到包含下界的叶页，再从第一个满足下界的条目开始扫描。相邻叶页通过兄弟指针连接，跨页时可以直接沿叶子链前进，直到键越过上界。叶子链让扫描无需为每条结果重新从根查找。",从根定位下界叶页，再沿叶子链向上界扫描。,,
+dev-05,multi_evidence,对一个闭区间做范围查询，B+Tree 和用有序数组的 learned index 分别怎样找到起点并继续扫描？,learned_index.md,3,https://arxiv.org/abs/1712.01208,"## 学习索引与范围查询
+对有序数组做范围查询时，可以先用模型定位查询下界附近，再用本地搜索校正起点，随后按键顺序扫描直到上界。索引的实际性能还取决于模型求值开销和校正区间的大小。",模型估计下界位置，本地搜索校正后顺序扫描。,,
+dev-06,keyword,WHERE k >= 10 AND k < 20 与 k BETWEEN 10 AND 20 在端点上有什么区别？,range_query.md,1,https://www.postgresql.org/docs/current/indexes-types.html,"# Range Query 的边界
+范围查询返回键落在指定区间内的记录。例如 SQL 条件 `k >= 10 AND k < 20` 表示半开区间，包含 10，排除 20。条件 `k BETWEEN 10 AND 20` 表示两端都包含。先确认边界是否包含端点，可以避免遗漏或多取一条记录。",前者包含 10、排除 20，后者包含两个端点。,,
+dev-07,paraphrase,同样从索引上定位起点，为什么把要读的键区间扩大，查询仍可能变慢？,range_query.md,3,https://www.postgresql.org/docs/current/indexes-types.html,"## Range Query 的匹配范围与开销
+区间越宽，可能匹配的记录越多，扫描和返回数据的成本也可能上涨。索引定位起点的成本与读取匹配记录的成本应分开看。查询计划由数据库根据估计成本选择。",区间变宽可能要读取和返回更多匹配记录，另有定位起点的成本。,,
+dev-08,multi_evidence,一个写入繁忙的 RocksDB 持续生成 SST。说明内存缓冲如何落盘，以及随后整理文件能省掉哪些读工作。,lsm_tree.md,1,https://github.com/facebook/rocksdb/wiki/RocksDB-Overview,"# LSM-Tree 的写入路径
+LSM-Tree 通常先把更新写到内存中的 MemTable。以 RocksDB 为例，MemTable 达到容量后会转为不可变的内存表，再由后台任务刷成磁盘上的有序 SST 文件，进入 L0。新的写入可以继续进入另一个 MemTable。",写满的 MemTable 转为不可变内存表并刷为 L0 的有序 SST。,,
+dev-08,multi_evidence,一个写入繁忙的 RocksDB 持续生成 SST。说明内存缓冲如何落盘，以及随后整理文件能省掉哪些读工作。,lsm_tree.md,2,https://github.com/facebook/rocksdb/wiki/RocksDB-Overview,"## LSM-Tree 的后台合并
+后台 Compaction 读取一组有序文件并生成新的有序文件。它可以减少读请求需要检查的文件，并依据版本保留规则处理旧值及删除标记。合并会产生磁盘读写，所以压实策略需要在读取、空间和写入放大之间权衡。",后台合并重组织有序文件，减少读请求检查的文件数。,,
+dev-09,paraphrase,同一个键更新多次后，扫一段数据时为什么不能把内存和盘上的所有匹配值都返回？,lsm_tree.md,3,https://github.com/facebook/rocksdb/wiki/RocksDB-Overview,"## LSM-Tree 的读取与扫描
+同一个键的不同版本可能同时位于内存表和磁盘文件。读取时要根据版本规则确定可见记录。范围扫描可能需要合并多个有序来源的迭代结果，并跳过已被更新或删除的旧记录。",同键版本分布在多个来源，要按可见性规则确定记录并跳过旧值和删除的数据。,,
+dev-10,keyword,"SQLite 的 (fruit, state) 索引中，fruit 相同的条目是怎么排的？",sqlite_query_planner.md,1,https://www.sqlite.org/queryplanner.html,"# SQLite 多列索引的排序规则
+在普通 rowid 表中，多列索引先按最左列排序，相同值再按后面的列排序，最后可用 rowid 区分条目。例如索引 (fruit, state) 会把同一种 fruit 的条目集中放在一起，同组之内再按 state 排序。",fruit 相同的条目在连续区域内按 state 排列。,,
+dev-11,paraphrase,只看橙子的记录并且要按产地顺序输出，同一个 SQLite 多列索引为什么能兼顾过滤和排序？,sqlite_query_planner.md,2,https://www.sqlite.org/queryplanner.html,"## SQLite 同时查找和排序
+对 (fruit, state) 索引，WHERE fruit = 'Orange' 可定位连续的 Orange 条目。顺序遍历该段自然得到 state 的顺序，因此在使用此索引的计划里，同方向的 ORDER BY state 可以省去额外排序。",按 fruit 等值定位连续范围，再按 state 顺序遍历。,,
+dev-12,bilingual,SQLite 执行 ANALYZE 后，query planner 用收集到的统计信息辅助做什么选择？,sqlite_query_planner.md,3,https://www.sqlite.org/queryplanner.html,"## SQLite ANALYZE 和索引选择
+ANALYZE 收集优化器用于估计查询成本的统计信息。若两个索引都能用于查询，优化器可借助这些统计信息估计各自会找到多少行，优先考虑能更有效缩小候选行的访问路径。",用统计信息估算候选访问路径的命中规模和成本。,,
+dev-13,similar,在 PostgreSQL 中，为什么 score >= 10 可以考虑 B-tree 索引，而 Hash 索引适合 score = 10？,postgres_index_types.md,1,https://www.postgresql.org/docs/18/indexes-types.html,"# PostgreSQL B-tree 与 Hash 索引
+B-tree 可支持等值和有序范围条件，例如 score = 10 或 score >= 10。Hash 索引保存由列值计算出的哈希码，支持简单等值查找。需要在索引上执行按键值边界限定的范围查询时，可以考虑 B-tree。",B-tree 支持有序范围，Hash 支持简单等值。,,
+dev-14,paraphrase,订单几乎按时间写入，想按日期过滤，哪类 PostgreSQL 索引会把相邻的数据页做成摘要？为什么这个表适合它？,postgres_index_types.md,2,https://www.postgresql.org/docs/18/indexes-types.html,"## PostgreSQL BRIN 索引
+Block Range Index 为相邻的一组物理数据块保存摘要，例如记录这一组块的最小值和最大值。若列值与表中记录的物理顺序相关性较强，这些摘要更容易排除与查询条件无关的块范围。",BRIN 摘要覆盖相邻物理数据块，日期与物理顺序相关时更容易排除块范围。,,
+dev-15,bilingual,PostgreSQL 的 GIN index 为什么适合检索数组包含某个元素的行？,postgres_index_types.md,3,https://www.postgresql.org/docs/18/indexes-types.html,"## PostgreSQL GIN 倒排索引
+GIN 适用于值中包含多个可检索元素的情况。索引可以按元素组织哪些行包含它，例如对数组使用支持的包含或重叠运算。能使用哪些运算符取决于 GIN 的运算符类。",GIN 按可检索元素组织包含它的行，具体可用包含操作依赖运算符类。,,
+dev-16,multi_evidence,在 RocksDB 中，Leveled 与 Universal 各自倾向合并哪些有序运行？,rocksdb_compaction_styles.md,1,https://github.com/meta/rocksdb/wiki/Universal-Compaction,"# RocksDB Leveled Compaction 的合并方式
+分层压实（Leveled Compaction）通常会较积极地把较小的有序运行合并进更大的有序运行。合并时，较大运行的部分数据可能随着新写入反复重写，影响写放大。",Leveled 较积极地把较小运行合入较大运行。,,
+dev-16,multi_evidence,在 RocksDB 中，Leveled 与 Universal 各自倾向合并哪些有序运行？,rocksdb_compaction_styles.md,2,https://github.com/meta/rocksdb/wiki/Universal-Compaction,"## RocksDB Universal Compaction 的合并方式
+Universal Compaction 属于 tiered 一类。输入是按写入时间组织的多个有序运行（sorted runs），合并选择时间相邻的运行，生成一个新运行。该方式可让合并等待多个运行积累后再做。",Universal 让多个按写入时间组织的运行积累，合并时间相邻的运行。,,
+dev-17,similar,假如为了降低写放大改用 Universal，为什么还要重新评估读请求和空间占用？,rocksdb_compaction_styles.md,3,https://github.com/meta/rocksdb/wiki/Universal-Compaction,"## RocksDB 两种压实策略的放大权衡
+Universal 的目标之一是降低写放大。与此同时，它可能积累更多有序运行，使读取需要考虑更多候选，并带来较高的空间放大。选哪种策略取决于读、写和空间约束及实际负载。",积累的运行可能增加需要检查的候选，也可能增加空间放大。,,
+dev-18,bilingual,把 RocksDB 的 MemTable 写满后，immutable MemTable 和 SST 分别在哪一步出现？,lsm_tree.md,1,https://github.com/facebook/rocksdb/wiki/RocksDB-Overview,"# LSM-Tree 的写入路径
+LSM-Tree 通常先把更新写到内存中的 MemTable。以 RocksDB 为例，MemTable 达到容量后会转为不可变的内存表，再由后台任务刷成磁盘上的有序 SST 文件，进入 L0。新的写入可以继续进入另一个 MemTable。",旧 MemTable 先转为不可变内存表，再由后台刷成 SST。,,
+dev-19,insufficient,这份资料有实测显示 200 GiB 数据在同一块 SSD 上切换成 Universal 后，写放大降低了几个百分点吗？,,,,,材料给出策略权衡，缺少指定数据量、设备及对照条件下的测量。,,
+dev-20,insufficient,根据这份资料，某生产订单表使用 Learned Index 时，键为 271828 的记录在磁盘的精确偏移是多少？,,,,,材料给出预测和校正原理，缺少该表、模型和布局或记录位置。,,

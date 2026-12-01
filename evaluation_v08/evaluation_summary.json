@@ -1,0 +1,89 @@
+{
+  "defined_cases": 40,
+  "service_requests": 36,
+  "pending_service_case_ids": [],
+  "automatic_pass_rate": {
+    "correct": 35,
+    "total": 36,
+    "rate": 0.9722
+  },
+  "tool_selection_accuracy": {
+    "correct": 33,
+    "total": 34,
+    "rate": 0.9706
+  },
+  "tool_parameter_accuracy": {
+    "correct": 9,
+    "total": 9,
+    "rate": 1.0
+  },
+  "manual_review_pending": 35,
+  "by_category": {
+    "multi_tool": {
+      "correct": 9,
+      "total": 10,
+      "rate": 0.9
+    },
+    "rag": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "sqlite": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "direct": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "edge": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1.0
+    }
+  },
+  "retrieval": {
+    "k": 2,
+    "cases": 14,
+    "hit_rate": 1,
+    "mrr": 1.0
+  },
+  "latency_with_model": {
+    "requests": 35,
+    "mean_ms": 2817.09,
+    "p50_ms": 1971.54,
+    "p95_ms": 6771.64
+  },
+  "model_calls": 73,
+  "tool_calls": 42,
+  "failures": [
+    {
+      "case_id": "joint-008",
+      "request_id": "e8671fed-3801-4a3d-9f68-46202c66af4f",
+      "failed_checks": [
+        "only_allowed_tools"
+      ],
+      "tool_order": [
+        "retrieve",
+        "query_by_dataset",
+        "subtract"
+      ],
+      "missing_tools": [],
+      "extra_tools": [
+        "subtract"
+      ],
+      "elapsed_ms": 6771.64
+    }
+  ],
+  "offline": {
+    "boundary_cases": {
+      "correct": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "state_isolation": "pass"
+  }
+}

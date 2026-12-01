@@ -1,0 +1,1337 @@
+{
+  "method": "rrf_rerank",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "candidate_k": 10,
+  "rank_constant": 60,
+  "rerank_k": 10,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "tokenizer": "NFKC/casefold, ASCII words and Han bigrams"
+  },
+  "reranker": {
+    "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "onnx_file": "onnx/model_quint8_avx2.onnx",
+    "max_tokens": 512
+  },
+  "split": "dev",
+  "dev_sha256": "236bf0f27523fa3ad67497663719941c2f34f03176f5a816eb781132dbe947e1",
+  "corpus_documents": 12,
+  "corpus_chunks": 36,
+  "chunk_chars": 350,
+  "corpus_sha256_by_file": {
+    "b_plus_tree.md": "69d983fb048529474a9b8eb0088fc7c72a8d667b4f3df58fd2f56d282c7dd05d",
+    "learned_index.md": "9d5d571b66b5a679df8148ad6a08b399a564de6c79ca922432ffdcc63518cf75",
+    "lsm_tree.md": "243b054d89d383f82d3683ea516e8b97eb0800f3166bf14cf95e3de9208edd15",
+    "postgres_index_only.md": "ba3145ad8a75c7ddb1e71f1354e59ecd2281ebf8bc6715fa97d57591a1f85c21",
+    "postgres_index_types.md": "2c8e9a28b50d1bac560b87e4a9eb93db95af65056bd0be5119270cc0167487a7",
+    "postgres_mvcc_vacuum.md": "d76ef883760b68d67c98dc2d49b072a02c3999fa4dbfeca607a4b6add79cb2b7",
+    "postgres_partition_pruning.md": "5b84867c398bff4a8dae84ec8f6c3fb44ab2a64ae69082959fc8751a382f2fb5",
+    "range_query.md": "faed57bdc7a964743b217956e25e404c1b60deac5c72198a94fa0d7385d4f29b",
+    "rocksdb_bloom_filter.md": "5a58994530412c7d19aa85c7818d7e10014fe0424cfae53f23436bc29bcb4134",
+    "rocksdb_compaction_styles.md": "aabac2c1f0c9a32e485e9840e52c9ae6bfb742553967172725f5e5978ae9ad8a",
+    "sqlite_explain.md": "8ec348a938857cdfa4cacbdd30de91bef83939675959da012f3e850a1765f593",
+    "sqlite_query_planner.md": "0c605860d82e185a9da8cf8cf0e1e288408b869d2f9be1e893f2c278d1e121c4"
+  },
+  "runtime": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.13.5",
+    "packages": {
+      "faiss-cpu": "1.16.0",
+      "fastembed": "0.9.1",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "build_index_ms": 2043.374,
+  "latency_scope": "top-3 retrieval including both retrievers and rank fusion and cross-encoder reranking, after initialization",
+  "summary": {
+    "total_cases": 20,
+    "answerable_cases": 18,
+    "insufficient_cases": 2,
+    "hit_at_1_count": 17,
+    "hit_at_3_count": 18,
+    "hit_rate_at_1": 0.9444444444444444,
+    "hit_rate_at_3": 1,
+    "mrr_at_3": 0.9722222222222222,
+    "multi_evidence_cases": 3,
+    "multi_coverage_at_1": 0.5,
+    "multi_coverage_at_3": 0.8333333333333334,
+    "multi_complete_at_3_count": 2,
+    "latency_p50_ms": 306.109,
+    "latency_p95_ms": 334.87
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "type": "keyword",
+      "question": "B+Tree 的内部节点里保存什么来决定下一层的搜索方向？",
+      "targets": [
+        {
+          "filename": "b_plus_tree.md",
+          "chunk_id": 1,
+          "supports": "分隔键决定搜索范围，子节点指针指向下一层。"
+        }
+      ],
+      "retrieval_ms": 290.809,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 1,
+          "score": 10.6735258102417,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 2,
+          "score": -0.18127568066120148,
+          "component_ranks": {
+            "faiss": 3,
+            "bm25": 7
+          },
+          "rrf_rank": 4,
+          "rrf_score": 0.030798389007344232
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "score": -1.2070915699005127,
+          "component_ranks": {
+            "faiss": 4,
+            "bm25": 4
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.03125
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-02",
+      "type": "paraphrase",
+      "question": "树索引的最底下一页已经塞满了，但还要插入新键，可能怎样腾出位置并让上层找到新页？",
+      "targets": [
+        {
+          "filename": "b_plus_tree.md",
+          "chunk_id": 3,
+          "supports": "叶页可能分裂，并把新的分隔键写入父节点。"
+        }
+      ],
+      "retrieval_ms": 308.084,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 3,
+          "score": -2.703512191772461,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 3
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "rank": 2,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 1,
+          "score": -4.106346130371094,
+          "component_ranks": {
+            "bm25": 4
+          },
+          "rrf_rank": 8,
+          "rrf_score": 0.015625
+        },
+        {
+          "rank": 3,
+          "filename": "range_query.md",
+          "chunk_id": 2,
+          "score": -5.636946201324463,
+          "component_ranks": {
+            "faiss": 2
+          },
+          "rrf_rank": 6,
+          "rrf_score": 0.016129032258064516
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-03",
+      "type": "bilingual",
+      "question": "Learned index 用 CDF 怎么把一个 key 映射到候选位置？",
+      "targets": [
+        {
+          "filename": "learned_index.md",
+          "chunk_id": 1,
+          "supports": "用模型近似键的累积分布，把归一化累积比例换算成候选位置。"
+        }
+      ],
+      "retrieval_ms": 295.077,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "learned_index.md",
+          "chunk_id": 1,
+          "score": 7.521286964416504,
+          "component_ranks": {
+            "faiss": 6,
+            "bm25": 1
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.031544957774465976
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "score": -1.692787528038025,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 2
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 3,
+          "filename": "learned_index.md",
+          "chunk_id": 2,
+          "score": -2.396326780319214,
+          "component_ranks": {
+            "bm25": 3
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.015873015873015872
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-04",
+      "type": "similar",
+      "question": "模型给出预测位置以后，为什么还要比较真实键？这两个步骤各负责什么？",
+      "targets": [
+        {
+          "filename": "learned_index.md",
+          "chunk_id": 2,
+          "supports": "预测缩小搜索范围，区间内的真实键比较确定结果。"
+        }
+      ],
+      "retrieval_ms": 298.475,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "learned_index.md",
+          "chunk_id": 2,
+          "score": 0.6720724105834961,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "learned_index.md",
+          "chunk_id": 1,
+          "score": -0.7415409684181213,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "filename": "learned_index.md",
+          "chunk_id": 3,
+          "score": -5.21542501449585,
+          "component_ranks": {
+            "faiss": 3,
+            "bm25": 3
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.031746031746031744
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-05",
+      "type": "multi_evidence",
+      "question": "对一个闭区间做范围查询，B+Tree 和用有序数组的 learned index 分别怎样找到起点并继续扫描？",
+      "targets": [
+        {
+          "filename": "b_plus_tree.md",
+          "chunk_id": 2,
+          "supports": "从根定位下界叶页，再沿叶子链向上界扫描。"
+        },
+        {
+          "filename": "learned_index.md",
+          "chunk_id": 3,
+          "supports": "模型估计下界位置，本地搜索校正后顺序扫描。"
+        }
+      ],
+      "retrieval_ms": 329.037,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "learned_index.md",
+          "chunk_id": 3,
+          "score": 6.322761535644531,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 2,
+          "score": 2.2199783325195312,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 4
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.031754032258064516
+        },
+        {
+          "rank": 3,
+          "filename": "range_query.md",
+          "chunk_id": 2,
+          "score": 0.6268084049224854,
+          "component_ranks": {
+            "faiss": 4,
+            "bm25": 3
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.03149801587301587
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-06",
+      "type": "keyword",
+      "question": "WHERE k >= 10 AND k < 20 与 k BETWEEN 10 AND 20 在端点上有什么区别？",
+      "targets": [
+        {
+          "filename": "range_query.md",
+          "chunk_id": 1,
+          "supports": "前者包含 10、排除 20，后者包含两个端点。"
+        }
+      ],
+      "retrieval_ms": 295.202,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "range_query.md",
+          "chunk_id": 1,
+          "score": 7.005959987640381,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "score": -3.3096530437469482,
+          "component_ranks": {
+            "faiss": 9,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.030621785881252923
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "score": -4.927082538604736,
+          "component_ranks": {
+            "bm25": 3
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.015873015873015872
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-07",
+      "type": "paraphrase",
+      "question": "同样从索引上定位起点，为什么把要读的键区间扩大，查询仍可能变慢？",
+      "targets": [
+        {
+          "filename": "range_query.md",
+          "chunk_id": 3,
+          "supports": "区间变宽可能要读取和返回更多匹配记录，另有定位起点的成本。"
+        }
+      ],
+      "retrieval_ms": 308.833,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "range_query.md",
+          "chunk_id": 3,
+          "score": 0.6046812534332275,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "learned_index.md",
+          "chunk_id": 3,
+          "score": -2.3774573802948,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 2,
+          "score": -3.742879867553711,
+          "component_ranks": {
+            "bm25": 7
+          },
+          "rrf_rank": 10,
+          "rrf_score": 0.014925373134328358
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-08",
+      "type": "multi_evidence",
+      "question": "一个写入繁忙的 RocksDB 持续生成 SST。说明内存缓冲如何落盘，以及随后整理文件能省掉哪些读工作。",
+      "targets": [
+        {
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "supports": "写满的 MemTable 转为不可变内存表并刷为 L0 的有序 SST。"
+        },
+        {
+          "filename": "lsm_tree.md",
+          "chunk_id": 2,
+          "supports": "后台合并重组织有序文件，减少读请求检查的文件数。"
+        }
+      ],
+      "retrieval_ms": 362.612,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "score": 2.052635908126831,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "score": 0.3406010568141937,
+          "component_ranks": {
+            "bm25": 3
+          },
+          "rrf_rank": 8,
+          "rrf_score": 0.015873015873015872
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 1,
+          "score": -0.8131522536277771,
+          "component_ranks": {
+            "faiss": 6,
+            "bm25": 9
+          },
+          "rrf_rank": 4,
+          "rrf_score": 0.02964426877470356
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      }
+    },
+    {
+      "id": "dev-09",
+      "type": "paraphrase",
+      "question": "同一个键更新多次后，扫一段数据时为什么不能把内存和盘上的所有匹配值都返回？",
+      "targets": [
+        {
+          "filename": "lsm_tree.md",
+          "chunk_id": 3,
+          "supports": "同键版本分布在多个来源，要按可见性规则确定记录并跳过旧值和删除的数据。"
+        }
+      ],
+      "retrieval_ms": 306.809,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "lsm_tree.md",
+          "chunk_id": 3,
+          "score": -4.323456287384033,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 2
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 2,
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "score": -6.617666244506836,
+          "component_ranks": {
+            "faiss": 3,
+            "bm25": 1
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "rank": 3,
+          "filename": "range_query.md",
+          "chunk_id": 3,
+          "score": -7.251028537750244,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 3
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.03200204813108039
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-10",
+      "type": "keyword",
+      "question": "SQLite 的 (fruit, state) 索引中，fruit 相同的条目是怎么排的？",
+      "targets": [
+        {
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 1,
+          "supports": "fruit 相同的条目在连续区域内按 state 排列。"
+        }
+      ],
+      "retrieval_ms": 302.415,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 1,
+          "score": 9.6096830368042,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "score": 8.242664337158203,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 3,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 1,
+          "score": 0.9980794787406921,
+          "component_ranks": {
+            "faiss": 8,
+            "bm25": 8
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.029411764705882353
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-11",
+      "type": "paraphrase",
+      "question": "只看橙子的记录并且要按产地顺序输出，同一个 SQLite 多列索引为什么能兼顾过滤和排序？",
+      "targets": [
+        {
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "supports": "按 fruit 等值定位连续范围，再按 state 顺序遍历。"
+        }
+      ],
+      "retrieval_ms": 315.046,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "score": -0.6418979167938232,
+          "component_ranks": {
+            "faiss": 5,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.0315136476426799
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 1,
+          "score": -2.401083469390869,
+          "component_ranks": {
+            "faiss": 4,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.032018442622950824
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "score": -3.1006572246551514,
+          "component_ranks": {
+            "faiss": 7,
+            "bm25": 3
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.030798389007344232
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-12",
+      "type": "bilingual",
+      "question": "SQLite 执行 ANALYZE 后，query planner 用收集到的统计信息辅助做什么选择？",
+      "targets": [
+        {
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "supports": "用统计信息估算候选访问路径的命中规模和成本。"
+        }
+      ],
+      "retrieval_ms": 265.087,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "score": 4.183684825897217,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "score": -0.670695424079895,
+          "component_ranks": {
+            "faiss": 9,
+            "bm25": 6
+          },
+          "rrf_rank": 6,
+          "rrf_score": 0.02964426877470356
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": -5.064345359802246,
+          "component_ranks": {
+            "faiss": 4,
+            "bm25": 3
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03149801587301587
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-13",
+      "type": "similar",
+      "question": "在 PostgreSQL 中，为什么 score >= 10 可以考虑 B-tree 索引，而 Hash 索引适合 score = 10？",
+      "targets": [
+        {
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "supports": "B-tree 支持有序范围，Hash 支持简单等值。"
+        }
+      ],
+      "retrieval_ms": 310.452,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "score": 10.630738258361816,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "range_query.md",
+          "chunk_id": 2,
+          "score": 1.3911716938018799,
+          "component_ranks": {
+            "faiss": 3,
+            "bm25": 3
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.031746031746031744
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": 0.1390591561794281,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 4
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.031754032258064516
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-14",
+      "type": "paraphrase",
+      "question": "订单几乎按时间写入，想按日期过滤，哪类 PostgreSQL 索引会把相邻的数据页做成摘要？为什么这个表适合它？",
+      "targets": [
+        {
+          "filename": "postgres_index_types.md",
+          "chunk_id": 2,
+          "supports": "BRIN 摘要覆盖相邻物理数据块，日期与物理顺序相关时更容易排除块范围。"
+        }
+      ],
+      "retrieval_ms": 334.87,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": -3.857927083969116,
+          "component_ranks": {
+            "bm25": 2
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.016129032258064516
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 2,
+          "score": -6.054132461547852,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03252247488101534
+        },
+        {
+          "rank": 3,
+          "filename": "range_query.md",
+          "chunk_id": 2,
+          "score": -6.2788801193237305,
+          "component_ranks": {
+            "faiss": 5,
+            "bm25": 6
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.030536130536130537
+        }
+      ],
+      "at_1": {
+        "first_rank": null,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "coverage": 0.0,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 2,
+        "hit": 1,
+        "reciprocal_rank": 0.5,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-15",
+      "type": "bilingual",
+      "question": "PostgreSQL 的 GIN index 为什么适合检索数组包含某个元素的行？",
+      "targets": [
+        {
+          "filename": "postgres_index_types.md",
+          "chunk_id": 3,
+          "supports": "GIN 按可检索元素组织包含它的行，具体可用包含操作依赖运算符类。"
+        }
+      ],
+      "retrieval_ms": 276.195,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 3,
+          "score": 10.347041130065918,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 2,
+          "score": -1.443021297454834,
+          "component_ranks": {
+            "faiss": 6,
+            "bm25": 6
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.030303030303030304
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": -1.9322205781936646,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 10
+          },
+          "rrf_rank": 4,
+          "rrf_score": 0.0304147465437788
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-16",
+      "type": "multi_evidence",
+      "question": "在 RocksDB 中，Leveled 与 Universal 各自倾向合并哪些有序运行？",
+      "targets": [
+        {
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 1,
+          "supports": "Leveled 较积极地把较小运行合入较大运行。"
+        },
+        {
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "supports": "Universal 让多个按写入时间组织的运行积累，合并时间相邻的运行。"
+        }
+      ],
+      "retrieval_ms": 283.494,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 1,
+          "score": 5.389222145080566,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": 5.222940444946289,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 3,
+          "score": 3.1458001136779785,
+          "component_ranks": {
+            "faiss": 9,
+            "bm25": 3
+          },
+          "rrf_rank": 4,
+          "rrf_score": 0.03036576949620428
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-17",
+      "type": "similar",
+      "question": "假如为了降低写放大改用 Universal，为什么还要重新评估读请求和空间占用？",
+      "targets": [
+        {
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 3,
+          "supports": "积累的运行可能增加需要检查的候选，也可能增加空间放大。"
+        }
+      ],
+      "retrieval_ms": 261.713,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 3,
+          "score": 3.95283842086792,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "lsm_tree.md",
+          "chunk_id": 2,
+          "score": -0.31094884872436523,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": -4.828203201293945,
+          "component_ranks": {
+            "faiss": 7,
+            "bm25": 6
+          },
+          "rrf_rank": 7,
+          "rrf_score": 0.03007688828584351
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-18",
+      "type": "bilingual",
+      "question": "把 RocksDB 的 MemTable 写满后，immutable MemTable 和 SST 分别在哪一步出现？",
+      "targets": [
+        {
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "supports": "旧 MemTable 先转为不可变内存表，再由后台刷成 SST。"
+        }
+      ],
+      "retrieval_ms": 333.315,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "score": 5.140848159790039,
+          "component_ranks": {
+            "faiss": 1,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "score": 0.9607771635055542,
+          "component_ranks": {
+            "bm25": 2
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.016129032258064516
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": -2.8861303329467773,
+          "component_ranks": {
+            "faiss": 4,
+            "bm25": 6
+          },
+          "rrf_rank": 4,
+          "rrf_score": 0.030776515151515152
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "dev-19",
+      "type": "insufficient",
+      "question": "这份资料有实测显示 200 GiB 数据在同一块 SSD 上切换成 Universal 后，写放大降低了几个百分点吗？",
+      "targets": [],
+      "retrieval_ms": 329.536,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 3,
+          "score": -3.7454349994659424,
+          "component_ranks": {
+            "faiss": 3,
+            "bm25": 1
+          },
+          "rrf_rank": 1,
+          "rrf_score": 0.032266458495966696
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 1,
+          "score": -6.9912896156311035,
+          "component_ranks": {
+            "faiss": 2,
+            "bm25": 2
+          },
+          "rrf_rank": 2,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": -8.052071571350098,
+          "component_ranks": {
+            "bm25": 3
+          },
+          "rrf_rank": 5,
+          "rrf_score": 0.015873015873015872
+        }
+      ],
+      "at_1": null,
+      "at_3": null
+    },
+    {
+      "id": "dev-20",
+      "type": "insufficient",
+      "question": "根据这份资料，某生产订单表使用 Learned Index 时，键为 271828 的记录在磁盘的精确偏移是多少？",
+      "targets": [],
+      "retrieval_ms": 305.409,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "learned_index.md",
+          "chunk_id": 1,
+          "score": -6.392661094665527,
+          "component_ranks": {
+            "bm25": 2
+          },
+          "rrf_rank": 8,
+          "rrf_score": 0.016129032258064516
+        },
+        {
+          "rank": 2,
+          "filename": "lsm_tree.md",
+          "chunk_id": 3,
+          "score": -7.059492588043213,
+          "component_ranks": {
+            "faiss": 6,
+            "bm25": 4
+          },
+          "rrf_rank": 3,
+          "rrf_score": 0.030776515151515152
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": -7.853822231292725,
+          "component_ranks": {
+            "faiss": 1
+          },
+          "rrf_rank": 7,
+          "rrf_score": 0.01639344262295082
+        }
+      ],
+      "at_1": null,
+      "at_3": null
+    }
+  ]
+}

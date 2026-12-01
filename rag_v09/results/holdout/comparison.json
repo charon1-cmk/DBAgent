@@ -1,0 +1,106 @@
+{
+  "plan_sha256": "2408e003ac5047c334fbd2dbe14e60948c09d31df6cd0f6d52c095d6dc8f9892",
+  "test_sha256": "c0d90e28589a1b287d09dd4f5f3124578663449799761a22974efc2c72886d16",
+  "corpus_chunks": 36,
+  "scope": "Retrieval only, with provisional evidence annotations.",
+  "insufficient_answer_evaluated": false,
+  "methods": [
+    {
+      "method": "faiss",
+      "total_cases": 20,
+      "answerable_cases": 18,
+      "insufficient_cases": 2,
+      "hit_at_1_count": 14,
+      "hit_at_3_count": 16,
+      "hit_rate_at_1": 0.7777777777777778,
+      "hit_rate_at_3": 0.8888888888888888,
+      "mrr_at_3": 0.8240740740740741,
+      "multi_evidence_cases": 4,
+      "multi_coverage_at_1": 0.375,
+      "multi_coverage_at_3": 0.5,
+      "multi_complete_at_3_count": 1,
+      "latency_p50_ms": 8.596,
+      "latency_p95_ms": 14.906,
+      "missed_at_3": [
+        "test-04",
+        "test-10"
+      ],
+      "incomplete_multi_at_3": [
+        "test-04",
+        "test-08",
+        "test-15"
+      ]
+    },
+    {
+      "method": "bm25",
+      "total_cases": 20,
+      "answerable_cases": 18,
+      "insufficient_cases": 2,
+      "hit_at_1_count": 16,
+      "hit_at_3_count": 17,
+      "hit_rate_at_1": 0.8888888888888888,
+      "hit_rate_at_3": 0.9444444444444444,
+      "mrr_at_3": 0.9166666666666666,
+      "multi_evidence_cases": 4,
+      "multi_coverage_at_1": 0.5,
+      "multi_coverage_at_3": 0.875,
+      "multi_complete_at_3_count": 3,
+      "latency_p50_ms": 0.03,
+      "latency_p95_ms": 0.046,
+      "missed_at_3": [
+        "test-10"
+      ],
+      "incomplete_multi_at_3": [
+        "test-15"
+      ]
+    },
+    {
+      "method": "rrf",
+      "total_cases": 20,
+      "answerable_cases": 18,
+      "insufficient_cases": 2,
+      "hit_at_1_count": 15,
+      "hit_at_3_count": 17,
+      "hit_rate_at_1": 0.8333333333333334,
+      "hit_rate_at_3": 0.9444444444444444,
+      "mrr_at_3": 0.8888888888888888,
+      "multi_evidence_cases": 4,
+      "multi_coverage_at_1": 0.375,
+      "multi_coverage_at_3": 0.625,
+      "multi_complete_at_3_count": 1,
+      "latency_p50_ms": 8.898,
+      "latency_p95_ms": 10.599,
+      "missed_at_3": [
+        "test-10"
+      ],
+      "incomplete_multi_at_3": [
+        "test-04",
+        "test-08",
+        "test-15"
+      ]
+    },
+    {
+      "method": "rrf_rerank",
+      "total_cases": 20,
+      "answerable_cases": 18,
+      "insufficient_cases": 2,
+      "hit_at_1_count": 16,
+      "hit_at_3_count": 17,
+      "hit_rate_at_1": 0.8888888888888888,
+      "hit_rate_at_3": 0.9444444444444444,
+      "mrr_at_3": 0.9166666666666666,
+      "multi_evidence_cases": 4,
+      "multi_coverage_at_1": 0.375,
+      "multi_coverage_at_3": 0.875,
+      "multi_complete_at_3_count": 3,
+      "latency_p50_ms": 402.339,
+      "latency_p95_ms": 445.332,
+      "missed_at_3": [
+        "test-10"
+      ],
+      "incomplete_multi_at_3": [
+        "test-15"
+      ]
+    }
+  ]
+}

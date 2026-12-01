@@ -1,0 +1,272 @@
+[
+  {
+    "id": "test-01",
+    "type": "keyword",
+    "question": "SQLite 的 EXPLAIN QUERY PLAN 中，SCAN 和 SEARCH 分别表示访问多少范围的行？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "sqlite_explain.md",
+        "chunk_id": 1,
+        "supports": "SCAN 是全范围遍历，SEARCH 表示只访问一部分行。"
+      }
+    ]
+  },
+  {
+    "id": "test-02",
+    "type": "similar",
+    "question": "看到 USING INDEX 就能断定 SQLite 查询完全由该索引提供结果吗？哪个计划标记能说明覆盖索引优化？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "sqlite_explain.md",
+        "chunk_id": 2,
+        "supports": "USING COVERING INDEX 指优化适用，可省去读原表，普通 USING INDEX 只指使用了索引。"
+      }
+    ]
+  },
+  {
+    "id": "test-03",
+    "type": "bilingual",
+    "question": "USE TEMP B-TREE FOR ORDER BY 表明 SQLite 走了哪一步，什么情况下能省掉这步？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "sqlite_explain.md",
+        "chunk_id": 3,
+        "supports": "为排序使用临时 B-tree，可由提供所需顺序的索引访问路径避免。"
+      }
+    ]
+  },
+  {
+    "id": "test-04",
+    "type": "multi_evidence",
+    "question": "SQLite 的计划同时有一行 SEARCH 和一行 USE TEMP B-TREE FOR ORDER BY，这两行各告诉你什么？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "sqlite_explain.md",
+        "chunk_id": 1,
+        "supports": "SEARCH 描述限定行访问范围。"
+      },
+      {
+        "filename": "sqlite_explain.md",
+        "chunk_id": 3,
+        "supports": "临时 B-tree 行说明还要单独完成 ORDER BY。"
+      }
+    ]
+  },
+  {
+    "id": "test-05",
+    "type": "paraphrase",
+    "question": "在 PostgreSQL 中我明明改掉了一行，为什么其他事务有时还能看到原来的内容？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_mvcc_vacuum.md",
+        "chunk_id": 1,
+        "supports": "MVCC 保留仍可能对其他事务可见的旧行版本。"
+      }
+    ]
+  },
+  {
+    "id": "test-06",
+    "type": "similar",
+    "question": "普通 VACUUM 清理出空间后，为什么数据文件大小通常看起来没变？有没有可还给系统的例外？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_mvcc_vacuum.md",
+        "chunk_id": 2,
+        "supports": "通常在文件内标为可复用，表尾整段空页满足锁条件时可能截断。"
+      }
+    ]
+  },
+  {
+    "id": "test-07",
+    "type": "keyword",
+    "question": "PostgreSQL 的 VACUUM FULL 怎样缩小表文件，运行期间为什么还需要额外磁盘空间？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_mvcc_vacuum.md",
+        "chunk_id": 3,
+        "supports": "重写成紧凑的新表，操作期间需要保留旧文件和新副本。"
+      }
+    ]
+  },
+  {
+    "id": "test-08",
+    "type": "multi_evidence",
+    "question": "表里经常更新记录导致文件增大。比较普通 VACUUM 和 VACUUM FULL 在空间去向与主要代价上的区别。",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_mvcc_vacuum.md",
+        "chunk_id": 2,
+        "supports": "普通清理后通常留在表内复用，满足条件可截断表尾。"
+      },
+      {
+        "filename": "postgres_mvcc_vacuum.md",
+        "chunk_id": 3,
+        "supports": "FULL 重写表，把清出的空间交还给系统，需要额外空间和排他锁。"
+      }
+    ]
+  },
+  {
+    "id": "test-09",
+    "type": "keyword",
+    "question": "PostgreSQL 的 index-only scan 对访问方法以及查询所需的列有什么前提？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_index_only.md",
+        "chunk_id": 1,
+        "supports": "索引类型能返回列值，查询需要的列都能从索引取得。"
+      }
+    ]
+  },
+  {
+    "id": "test-10",
+    "type": "paraphrase",
+    "question": "PostgreSQL 已经从索引拿到所需列值，为什么有时还是会去读原来的数据页？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_index_only.md",
+        "chunk_id": 2,
+        "supports": "对应堆页全可见位未设置时，需要回表判断行对当前快照是否可见。"
+      }
+    ]
+  },
+  {
+    "id": "test-11",
+    "type": "bilingual",
+    "question": "对于 CREATE UNIQUE INDEX idx ON tab(x) INCLUDE (y)，payload column y 会参与索引导航和唯一性约束吗？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_index_only.md",
+        "chunk_id": 3,
+        "supports": "y 是索引可返回的负载列，导航和唯一性针对 x。"
+      }
+    ]
+  },
+  {
+    "id": "test-12",
+    "type": "multi_evidence",
+    "question": "PostgreSQL 查询的列都存在索引中，判断能否免读堆页还要满足哪些前提，并检查哪个标记？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_index_only.md",
+        "chunk_id": 1,
+        "supports": "索引访问方法能提供值，查询所需列能从索引取得。"
+      },
+      {
+        "filename": "postgres_index_only.md",
+        "chunk_id": 2,
+        "supports": "检查堆页的全可见位，未置位仍读堆页。"
+      }
+    ]
+  },
+  {
+    "id": "test-13",
+    "type": "paraphrase",
+    "question": "按月份做声明式分区后，查询条件只落在一个月。如果分区键没建索引，优化器还能跳过其他月份吗？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_partition_pruning.md",
+        "chunk_id": 1,
+        "supports": "可用谓词和分区边界排除不匹配月份，无需分区键索引。"
+      }
+    ]
+  },
+  {
+    "id": "test-14",
+    "type": "bilingual",
+    "question": "PostgreSQL 的 partition pruning 能等 prepared statement 的参数值在执行时确定后再做吗？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_partition_pruning.md",
+        "chunk_id": 2,
+        "supports": "参数值可能在执行初始化或执行过程中用于裁剪。"
+      }
+    ]
+  },
+  {
+    "id": "test-15",
+    "type": "multi_evidence",
+    "question": "先跳过不相关的月份，再决定对剩下的单个月份用索引还是顺序读。PostgreSQL 分别依据什么判断？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "postgres_partition_pruning.md",
+        "chunk_id": 1,
+        "supports": "查询过滤条件与分区边界决定排除哪些分区。"
+      },
+      {
+        "filename": "postgres_partition_pruning.md",
+        "chunk_id": 3,
+        "supports": "估计分区内要读的比例决定索引或顺序扫描等访问方式。"
+      }
+    ]
+  },
+  {
+    "id": "test-16",
+    "type": "similar",
+    "question": "布隆过滤器提示键可能在 SST 里，可以直接判定该 SST 恰好包含它吗？若提示不在呢？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "rocksdb_bloom_filter.md",
+        "chunk_id": 1,
+        "supports": "阳性可能是假阳性，要实际验证。阴性可跳过 SST。"
+      }
+    ]
+  },
+  {
+    "id": "test-17",
+    "type": "bilingual",
+    "question": "RocksDB 的 whole-key Bloom filter 和 prefix Bloom filter 分别能辅助哪类检索？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "rocksdb_bloom_filter.md",
+        "chunk_id": 2,
+        "supports": "全键过滤用于点查，前缀过滤在适用条件下辅助前缀 Seek。"
+      }
+    ]
+  },
+  {
+    "id": "test-18",
+    "type": "paraphrase",
+    "question": "为了减少点查误判想给过滤器更多空间。提高每个键所用位数，会怎样影响误判和内存？",
+    "answerable": true,
+    "targets": [
+      {
+        "filename": "rocksdb_bloom_filter.md",
+        "chunk_id": 3,
+        "supports": "每键位数增加通常减少误判，过滤器会占用更多空间。"
+      }
+    ]
+  },
+  {
+    "id": "test-19",
+    "type": "insufficient",
+    "question": "请给出线上订单表过去七天每次 VACUUM FULL 的开始时间和锁等待秒数。",
+    "answerable": false,
+    "targets": [],
+    "insufficiency_reason": "材料只有运行机制，没有这张表的作业记录或锁等待日志。"
+  },
+  {
+    "id": "test-20",
+    "type": "insufficient",
+    "question": "按月份分区后，某次线上查询裁剪了多少分区、节约了多少毫秒？请给出两个实测数字。",
+    "answerable": false,
+    "targets": [],
+    "insufficiency_reason": "材料没有那次查询的分区定义、执行计划或耗时实测。"
+  }
+]

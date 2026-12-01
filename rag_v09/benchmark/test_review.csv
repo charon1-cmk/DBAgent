@@ -1,0 +1,47 @@
+﻿case_id,type,question,filename,chunk_id,source_url,excerpt,expected_claim_or_gap,verdict,notes
+test-01,keyword,SQLite 的 EXPLAIN QUERY PLAN 中，SCAN 和 SEARCH 分别表示访问多少范围的行？,sqlite_explain.md,1,https://sqlite.org/eqp.html,"# SQLite EXPLAIN QUERY PLAN 的 SCAN 与 SEARCH
+SCAN 表示扫描该表的全部记录，其中也包括按某个索引的顺序遍历全表。SEARCH 表示通过条件限定了访问范围，只访问表中的一部分行。是否使用索引可以通过 detail 中额外显示的访问路径判断。",SCAN 是全范围遍历，SEARCH 表示只访问一部分行。,,
+test-02,similar,看到 USING INDEX 就能断定 SQLite 查询完全由该索引提供结果吗？哪个计划标记能说明覆盖索引优化？,sqlite_explain.md,2,https://sqlite.org/eqp.html,"## SQLite USING COVERING INDEX
+SQLite 会在覆盖索引优化适用时在计划中显示 USING COVERING INDEX。查询需要的列可从该索引直接取得，查询因此可以省去按行标识读取原表的步骤。普通 USING INDEX 仅表明用到了索引。",USING COVERING INDEX 指优化适用，可省去读原表，普通 USING INDEX 只指使用了索引。,,
+test-03,bilingual,USE TEMP B-TREE FOR ORDER BY 表明 SQLite 走了哪一步，什么情况下能省掉这步？,sqlite_explain.md,3,https://sqlite.org/eqp.html,"## SQLite USE TEMP B-TREE
+计划中的 USE TEMP B-TREE FOR ORDER BY 表示为排序使用临时 B-tree。GROUP BY 或 DISTINCT 也可能需要这种结构，并在该行显示对应的操作。当访问路径能提供需要的顺序时，计划可以利用索引避免临时排序。",为排序使用临时 B-tree，可由提供所需顺序的索引访问路径避免。,,
+test-04,multi_evidence,SQLite 的计划同时有一行 SEARCH 和一行 USE TEMP B-TREE FOR ORDER BY，这两行各告诉你什么？,sqlite_explain.md,1,https://sqlite.org/eqp.html,"# SQLite EXPLAIN QUERY PLAN 的 SCAN 与 SEARCH
+SCAN 表示扫描该表的全部记录，其中也包括按某个索引的顺序遍历全表。SEARCH 表示通过条件限定了访问范围，只访问表中的一部分行。是否使用索引可以通过 detail 中额外显示的访问路径判断。",SEARCH 描述限定行访问范围。,,
+test-04,multi_evidence,SQLite 的计划同时有一行 SEARCH 和一行 USE TEMP B-TREE FOR ORDER BY，这两行各告诉你什么？,sqlite_explain.md,3,https://sqlite.org/eqp.html,"## SQLite USE TEMP B-TREE
+计划中的 USE TEMP B-TREE FOR ORDER BY 表示为排序使用临时 B-tree。GROUP BY 或 DISTINCT 也可能需要这种结构，并在该行显示对应的操作。当访问路径能提供需要的顺序时，计划可以利用索引避免临时排序。",临时 B-tree 行说明还要单独完成 ORDER BY。,,
+test-05,paraphrase,在 PostgreSQL 中我明明改掉了一行，为什么其他事务有时还能看到原来的内容？,postgres_mvcc_vacuum.md,1,https://www.postgresql.org/docs/18/routine-vacuuming.html,"# PostgreSQL MVCC 的旧行版本
+在多版本并发控制（MVCC）下，UPDATE 或 DELETE 后，旧行版本可能仍对其他事务可见。旧版本在仍可能被读到时必须保留，等相关事务都不再需要它时，清理才可回收它占用的空间。",MVCC 保留仍可能对其他事务可见的旧行版本。,,
+test-06,similar,普通 VACUUM 清理出空间后，为什么数据文件大小通常看起来没变？有没有可还给系统的例外？,postgres_mvcc_vacuum.md,2,https://www.postgresql.org/docs/18/routine-vacuuming.html,"## PostgreSQL 普通 VACUUM 的空间回收
+普通 VACUUM 清理不再需要的旧行版本，把占用的空间标为可复用。通常这些空间会留在表内用于后续写入。若表尾存在整段空页且能取得所需的锁，可能截断表尾并把那部分空间还给操作系统。",通常在文件内标为可复用，表尾整段空页满足锁条件时可能截断。,,
+test-07,keyword,PostgreSQL 的 VACUUM FULL 怎样缩小表文件，运行期间为什么还需要额外磁盘空间？,postgres_mvcc_vacuum.md,3,https://www.postgresql.org/docs/18/routine-vacuuming.html,"## PostgreSQL VACUUM FULL 的表重写
+VACUUM FULL 把有效记录写进紧凑的新表文件，可将清理出来的磁盘空间还给操作系统。重写期间旧文件和新副本会同时占用空间，同时需要对目标表持有排他锁（ACCESS EXCLUSIVE）。",重写成紧凑的新表，操作期间需要保留旧文件和新副本。,,
+test-08,multi_evidence,表里经常更新记录导致文件增大。比较普通 VACUUM 和 VACUUM FULL 在空间去向与主要代价上的区别。,postgres_mvcc_vacuum.md,2,https://www.postgresql.org/docs/18/routine-vacuuming.html,"## PostgreSQL 普通 VACUUM 的空间回收
+普通 VACUUM 清理不再需要的旧行版本，把占用的空间标为可复用。通常这些空间会留在表内用于后续写入。若表尾存在整段空页且能取得所需的锁，可能截断表尾并把那部分空间还给操作系统。",普通清理后通常留在表内复用，满足条件可截断表尾。,,
+test-08,multi_evidence,表里经常更新记录导致文件增大。比较普通 VACUUM 和 VACUUM FULL 在空间去向与主要代价上的区别。,postgres_mvcc_vacuum.md,3,https://www.postgresql.org/docs/18/routine-vacuuming.html,"## PostgreSQL VACUUM FULL 的表重写
+VACUUM FULL 把有效记录写进紧凑的新表文件，可将清理出来的磁盘空间还给操作系统。重写期间旧文件和新副本会同时占用空间，同时需要对目标表持有排他锁（ACCESS EXCLUSIVE）。",FULL 重写表，把清出的空间交还给系统，需要额外空间和排他锁。,,
+test-09,keyword,PostgreSQL 的 index-only scan 对访问方法以及查询所需的列有什么前提？,postgres_index_only.md,1,https://www.postgresql.org/docs/18/indexes-index-only-scans.html,"# PostgreSQL 索引仅扫描的前提
+要有机会执行 index-only scan，索引的访问方法必须能够返回查询所需的列值，查询用到的列也必须都能从该索引取得。例如 B-tree 可以返回所存的值。满足这些条件后仍需要确认行对当前快照可见。",索引类型能返回列值，查询需要的列都能从索引取得。,,
+test-10,paraphrase,PostgreSQL 已经从索引拿到所需列值，为什么有时还是会去读原来的数据页？,postgres_index_only.md,2,https://www.postgresql.org/docs/18/indexes-index-only-scans.html,"## PostgreSQL 可见性映射与回表
+索引条目找到候选记录后，index-only scan 检查对应堆页在 visibility map 中的全可见位。置位时可以跳过堆页访问。未置位时需要读取堆页来验证当前查询能否看到该行。",对应堆页全可见位未设置时，需要回表判断行对当前快照是否可见。,,
+test-11,bilingual,对于 CREATE UNIQUE INDEX idx ON tab(x) INCLUDE (y)，payload column y 会参与索引导航和唯一性约束吗？,postgres_index_only.md,3,https://www.postgresql.org/docs/18/indexes-index-only-scans.html,"## PostgreSQL INCLUDE 的负载列
+例如索引 ON tab(x) INCLUDE (y) 让 y 随索引条目保存，可供查询输出使用。y 属于负载列，索引依据 x 导航。若这个索引带有 UNIQUE，唯一性约束针对 x。",y 是索引可返回的负载列，导航和唯一性针对 x。,,
+test-12,multi_evidence,PostgreSQL 查询的列都存在索引中，判断能否免读堆页还要满足哪些前提，并检查哪个标记？,postgres_index_only.md,1,https://www.postgresql.org/docs/18/indexes-index-only-scans.html,"# PostgreSQL 索引仅扫描的前提
+要有机会执行 index-only scan，索引的访问方法必须能够返回查询所需的列值，查询用到的列也必须都能从该索引取得。例如 B-tree 可以返回所存的值。满足这些条件后仍需要确认行对当前快照可见。",索引访问方法能提供值，查询所需列能从索引取得。,,
+test-12,multi_evidence,PostgreSQL 查询的列都存在索引中，判断能否免读堆页还要满足哪些前提，并检查哪个标记？,postgres_index_only.md,2,https://www.postgresql.org/docs/18/indexes-index-only-scans.html,"## PostgreSQL 可见性映射与回表
+索引条目找到候选记录后，index-only scan 检查对应堆页在 visibility map 中的全可见位。置位时可以跳过堆页访问。未置位时需要读取堆页来验证当前查询能否看到该行。",检查堆页的全可见位，未置位仍读堆页。,,
+test-13,paraphrase,按月份做声明式分区后，查询条件只落在一个月。如果分区键没建索引，优化器还能跳过其他月份吗？,postgres_partition_pruning.md,1,https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING,"# PostgreSQL 分区边界与分区裁剪
+优化器把查询条件与分区键定义的边界比较，可排除保证没有匹配记录的分区。分区裁剪（partition pruning）依据这些边界，对分区键是否建有索引没有要求。",可用谓词和分区边界排除不匹配月份，无需分区键索引。,,
+test-14,bilingual,PostgreSQL 的 partition pruning 能等 prepared statement 的参数值在执行时确定后再做吗？,postgres_partition_pruning.md,2,https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING,"## PostgreSQL 计划期和执行期的分区裁剪
+查询计划阶段知道过滤值时可以提前裁剪。计划阶段尚不知道的绑定参数也可能在执行开始时或执行过程中用于裁剪。执行过程中参数变化时，可能重新确定需要访问哪些分区。",参数值可能在执行初始化或执行过程中用于裁剪。,,
+test-15,multi_evidence,先跳过不相关的月份，再决定对剩下的单个月份用索引还是顺序读。PostgreSQL 分别依据什么判断？,postgres_partition_pruning.md,1,https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING,"# PostgreSQL 分区边界与分区裁剪
+优化器把查询条件与分区键定义的边界比较，可排除保证没有匹配记录的分区。分区裁剪（partition pruning）依据这些边界，对分区键是否建有索引没有要求。",查询过滤条件与分区边界决定排除哪些分区。,,
+test-15,multi_evidence,先跳过不相关的月份，再决定对剩下的单个月份用索引还是顺序读。PostgreSQL 分别依据什么判断？,postgres_partition_pruning.md,3,https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING,"## PostgreSQL 保留分区内的索引扫描
+留下哪些分区由裁剪决定，怎样读取留下的每个分区由访问计划决定。预计只需读取分区的一小部分时，其内部的索引可能有帮助。预计会读取其中大部分时，顺序扫描可能更合适。",估计分区内要读的比例决定索引或顺序扫描等访问方式。,,
+test-16,similar,布隆过滤器提示键可能在 SST 里，可以直接判定该 SST 恰好包含它吗？若提示不在呢？,rocksdb_bloom_filter.md,1,https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter,"# RocksDB Bloom filter 的阴性与假阳性
+配置了布隆过滤器后，RocksDB 可用 SST 的过滤器初筛点查的键。正确构建的过滤器返回阴性时，可以跳过这份 SST。返回阳性只说明键可能存在，查找路径还需要验证，因为过滤器允许假阳性（false positives）。",阳性可能是假阳性，要实际验证。阴性可跳过 SST。,,
+test-17,bilingual,RocksDB 的 whole-key Bloom filter 和 prefix Bloom filter 分别能辅助哪类检索？,rocksdb_bloom_filter.md,2,https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter,"## RocksDB 全键过滤与前缀过滤
+全键 Bloom filter 根据完整键为点查询做过滤。配置 prefix extractor 后，可把键前缀加入过滤器，在满足前缀检索适用条件时辅助 Seek。这类过滤通过检查前缀排除候选文件。",全键过滤用于点查，前缀过滤在适用条件下辅助前缀 Seek。,,
+test-18,paraphrase,为了减少点查误判想给过滤器更多空间。提高每个键所用位数，会怎样影响误判和内存？,rocksdb_bloom_filter.md,3,https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter,"## RocksDB 每键位数的成本
+在相同类型的 Bloom filter 下，提高每键位数通常降低假阳性率，进而减少不必要的 SST 查询。过滤器也会占用更多空间，影响磁盘与内存开销。适合的配置取决于读负载、内存预算与实际误判成本。",每键位数增加通常减少误判，过滤器会占用更多空间。,,
+test-19,insufficient,请给出线上订单表过去七天每次 VACUUM FULL 的开始时间和锁等待秒数。,,,,,材料只有运行机制，没有这张表的作业记录或锁等待日志。,,
+test-20,insufficient,按月份分区后，某次线上查询裁剪了多少分区、节约了多少毫秒？请给出两个实测数字。,,,,,材料没有那次查询的分区定义、执行计划或耗时实测。,,

@@ -1,0 +1,1350 @@
+{
+  "schema": "CREATE TABLE orders (\n    order_id INTEGER PRIMARY KEY,\n    customer_bucket INTEGER NOT NULL,\n    amount_cents INTEGER NOT NULL,\n    created_day INTEGER NOT NULL,\n    channel TEXT NOT NULL\n)",
+  "indexed_variant_ddl": "CREATE INDEX idx_orders_customer_bucket ON orders(customer_bucket)",
+  "data_origin": "synthetic",
+  "measurement_origin": "measured_sqlite_execution",
+  "seed": 20261130,
+  "distribution": {
+    "customer_bucket": {
+      "type": "exact_uniform_shuffled",
+      "distinct": 10000
+    },
+    "amount_cents": {
+      "type": "discrete_uniform",
+      "min": 100,
+      "max": 200000
+    },
+    "created_day": {
+      "type": "discrete_uniform",
+      "start": 0,
+      "stop_exclusive": 365
+    },
+    "channel": {
+      "type": "discrete_uniform",
+      "values": [
+        "web",
+        "mobile",
+        "store"
+      ]
+    }
+  },
+  "query": "SELECT COUNT(*), COALESCE(SUM(amount_cents), 0)\nFROM orders\nWHERE customer_bucket >= ? AND customer_bucket < ?",
+  "measurement": {
+    "warmups_per_variant_per_workload": 5,
+    "trials_per_variant_per_workload": 20,
+    "p50": "median",
+    "p95": "nearest_rank",
+    "clock": "perf_counter_ns",
+    "scope": "execute and fetch one aggregate row on a warmed read-only connection",
+    "trial_order": "alternate variants in each workload, alternate starting variant across workloads",
+    "sqlite_cache_kib_per_connection": 65536,
+    "mmap_size": 0
+  },
+  "runtime": {
+    "platform": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "datasets": [
+    {
+      "row_count": 100000,
+      "rows_per_bucket": 10,
+      "logical_rows_sha256": "b3f8f6d81534bf357c2eb6265163bc81f76d80505d6678269c00b1973357b2c7",
+      "variants": {
+        "without_index": {
+          "indexes": [],
+          "size_bytes": 2330624,
+          "row_count": 100000,
+          "database": "data/100000/without_index.sqlite3"
+        },
+        "with_index": {
+          "indexes": [
+            "idx_orders_customer_bucket"
+          ],
+          "size_bytes": 3403776,
+          "row_count": 100000,
+          "database": "data/100000/with_index.sqlite3"
+        }
+      },
+      "workloads": [
+        {
+          "workload": "0.01%",
+          "params": [
+            0,
+            1
+          ],
+          "selectivity": 0.0001,
+          "matched_rows": 10,
+          "sum_amount_cents": 950006,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.0064872707791555516,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 182,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 3.3598875,
+              "p95_ms": 4.810822,
+              "samples_ns": [
+                3312579,
+                5675198,
+                3358668,
+                3298545,
+                3351585,
+                3814189,
+                3786640,
+                4810822,
+                3583483,
+                3862895,
+                3363244,
+                3194182,
+                3292703,
+                3237784,
+                3403392,
+                3381996,
+                3361107,
+                3266241,
+                3263972,
+                3224845
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 129,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.0217965,
+              "p95_ms": 0.072928,
+              "samples_ns": [
+                9237,
+                33436,
+                8612,
+                23094,
+                7755,
+                99866,
+                8558,
+                37817,
+                72928,
+                31525,
+                65988,
+                21898,
+                7673,
+                20790,
+                7568,
+                23659,
+                7622,
+                21695,
+                7800,
+                72018
+              ]
+            }
+          }
+        },
+        {
+          "workload": "0.1%",
+          "params": [
+            0,
+            10
+          ],
+          "selectivity": 0.001,
+          "matched_rows": 100,
+          "sum_amount_cents": 9915970,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.025780707747084255,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 182,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 3.297873,
+              "p95_ms": 3.904779,
+              "samples_ns": [
+                3208243,
+                3737443,
+                3782367,
+                3904779,
+                4833522,
+                3210753,
+                3307509,
+                3221904,
+                3216425,
+                3442305,
+                3806980,
+                3903281,
+                3557700,
+                3240030,
+                3227313,
+                3551580,
+                3251709,
+                3288237,
+                3232237,
+                3218560
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 129,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.0850215,
+              "p95_ms": 0.160359,
+              "samples_ns": [
+                106108,
+                25653,
+                111348,
+                29058,
+                152144,
+                28851,
+                113789,
+                26354,
+                160359,
+                25546,
+                167587,
+                83934,
+                112049,
+                85561,
+                84482,
+                81445,
+                95502,
+                24810,
+                113205,
+                72020
+              ]
+            }
+          }
+        },
+        {
+          "workload": "1%",
+          "params": [
+            0,
+            100
+          ],
+          "selectivity": 0.01,
+          "matched_rows": 1000,
+          "sum_amount_cents": 102144654,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.15124867516475038,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 182,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 3.483452,
+              "p95_ms": 3.939281,
+              "samples_ns": [
+                3364251,
+                3563282,
+                3264580,
+                3486313,
+                3946996,
+                3939281,
+                3683827,
+                3548932,
+                3431595,
+                3421920,
+                3359974,
+                3263262,
+                3919910,
+                3480591,
+                3519687,
+                3494960,
+                3273661,
+                3938529,
+                3404697,
+                3309625
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 129,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.5268675,
+              "p95_ms": 0.713702,
+              "samples_ns": [
+                337436,
+                713702,
+                341048,
+                669955,
+                307366,
+                589390,
+                324258,
+                659154,
+                322946,
+                624854,
+                309734,
+                884976,
+                623641,
+                528071,
+                349896,
+                525664,
+                346633,
+                589244,
+                486666,
+                540260
+              ]
+            }
+          }
+        },
+        {
+          "workload": "10%",
+          "params": [
+            0,
+            1000
+          ],
+          "selectivity": 0.1,
+          "matched_rows": 10000,
+          "sum_amount_cents": 1012141877,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.9329084881342415,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 182,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 4.002399,
+              "p95_ms": 4.265596,
+              "samples_ns": [
+                4028508,
+                3888687,
+                3854252,
+                4090088,
+                4265596,
+                3785216,
+                3812546,
+                3903485,
+                4052448,
+                4000476,
+                3902476,
+                4167038,
+                4186869,
+                3871971,
+                3719563,
+                4165963,
+                4176377,
+                4639886,
+                4004322,
+                3701752
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 129,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 3.733872,
+              "p95_ms": 4.093188,
+              "samples_ns": [
+                5510066,
+                3723343,
+                3774331,
+                3545803,
+                3921078,
+                3364091,
+                3789866,
+                3533961,
+                3757809,
+                3468180,
+                3933927,
+                3629271,
+                4093188,
+                3649971,
+                3533980,
+                3945296,
+                3744401,
+                3811409,
+                3546605,
+                3494557
+              ]
+            }
+          }
+        },
+        {
+          "workload": "100%",
+          "params": [
+            0,
+            10000
+          ],
+          "selectivity": 1.0,
+          "matched_rows": 100000,
+          "sum_amount_cents": 10044328414,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 6.472640610682006,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 182,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 5.7810775,
+              "p95_ms": 6.338185,
+              "samples_ns": [
+                6058038,
+                5941277,
+                6338185,
+                8951527,
+                5515637,
+                5805923,
+                5495416,
+                5548878,
+                6198121,
+                5505205,
+                5834178,
+                5327951,
+                5565510,
+                5948421,
+                5924364,
+                5551821,
+                6181911,
+                5355366,
+                5756232,
+                5705291
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 129,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 37.418837,
+              "p95_ms": 38.718462,
+              "samples_ns": [
+                38298711,
+                37717045,
+                37433280,
+                38718462,
+                36713767,
+                38505418,
+                38056733,
+                37248865,
+                38617975,
+                36266662,
+                35757595,
+                38276734,
+                36400262,
+                37466525,
+                41449789,
+                35214774,
+                36504927,
+                36142355,
+                36079899,
+                37404394
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "row_count": 500000,
+      "rows_per_bucket": 50,
+      "logical_rows_sha256": "ab2d4a8a4f973774836cb8f3d0cd68e0a3931b2d15a7f0a87333b7691bb2b57d",
+      "variants": {
+        "without_index": {
+          "indexes": [],
+          "size_bytes": 11649024,
+          "row_count": 500000,
+          "database": "data/500000/without_index.sqlite3"
+        },
+        "with_index": {
+          "indexes": [
+            "idx_orders_customer_bucket"
+          ],
+          "size_bytes": 17137664,
+          "row_count": 500000,
+          "database": "data/500000/with_index.sqlite3"
+        }
+      },
+      "workloads": [
+        {
+          "workload": "0.01%",
+          "params": [
+            0,
+            1
+          ],
+          "selectivity": 0.0001,
+          "matched_rows": 50,
+          "sum_amount_cents": 4415436,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.0017441518335804761,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 205,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 16.1522635,
+              "p95_ms": 17.208091,
+              "samples_ns": [
+                17178828,
+                17164886,
+                17336158,
+                16106475,
+                16691502,
+                16530397,
+                16177741,
+                16722928,
+                17208091,
+                16154967,
+                16167224,
+                15197839,
+                15521770,
+                14894947,
+                16149560,
+                15224268,
+                15365552,
+                15966542,
+                15353961,
+                14719825
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 152,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.028172,
+              "p95_ms": 0.071288,
+              "samples_ns": [
+                18812,
+                80899,
+                17862,
+                71288,
+                19416,
+                70991,
+                19083,
+                62974,
+                16909,
+                54067,
+                19692,
+                41052,
+                15156,
+                54809,
+                16473,
+                43092,
+                18645,
+                41901,
+                16801,
+                36652
+              ]
+            }
+          }
+        },
+        {
+          "workload": "0.1%",
+          "params": [
+            0,
+            10
+          ],
+          "selectivity": 0.001,
+          "matched_rows": 500,
+          "sum_amount_cents": 49134063,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.013033997469509912,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 205,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 15.961335,
+              "p95_ms": 17.146765,
+              "samples_ns": [
+                14779534,
+                15465037,
+                15229879,
+                16084974,
+                15945720,
+                14278744,
+                15976950,
+                16404876,
+                17146765,
+                16290748,
+                16695643,
+                16929009,
+                16712533,
+                17510429,
+                16073601,
+                15512181,
+                15103639,
+                14939844,
+                14693341,
+                15158049
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 152,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.20804,
+              "p95_ms": 0.281387,
+              "samples_ns": [
+                281387,
+                157199,
+                214545,
+                148577,
+                298664,
+                195047,
+                209604,
+                155550,
+                241804,
+                169255,
+                265082,
+                206476,
+                277150,
+                178153,
+                256184,
+                164366,
+                240612,
+                158632,
+                235429,
+                155751
+              ]
+            }
+          }
+        },
+        {
+          "workload": "1%",
+          "params": [
+            0,
+            100
+          ],
+          "selectivity": 0.01,
+          "matched_rows": 5000,
+          "sum_amount_cents": 499026572,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.14381011360563972,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 205,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 15.97808,
+              "p95_ms": 17.54267,
+              "samples_ns": [
+                15458368,
+                17542670,
+                15338916,
+                15933920,
+                15933254,
+                15403845,
+                16242221,
+                16390397,
+                17768951,
+                17421892,
+                16206990,
+                15052295,
+                16166449,
+                17522942,
+                14795949,
+                16022240,
+                16745166,
+                15592034,
+                14551111,
+                15906596
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 152,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 2.2978095,
+              "p95_ms": 2.641711,
+              "samples_ns": [
+                2196601,
+                2641711,
+                2125456,
+                2137862,
+                2398407,
+                2506801,
+                2348946,
+                2366865,
+                2246673,
+                2428968,
+                2775633,
+                2246578,
+                2172271,
+                2468783,
+                2241836,
+                2484980,
+                2246354,
+                2209394,
+                2011985,
+                2396820
+              ]
+            }
+          }
+        },
+        {
+          "workload": "10%",
+          "params": [
+            0,
+            1000
+          ],
+          "selectivity": 0.1,
+          "matched_rows": 50000,
+          "sum_amount_cents": 4981898601,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 1.362322751775671,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 205,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 17.63981,
+              "p95_ms": 19.575521,
+              "samples_ns": [
+                17801457,
+                17210800,
+                18362733,
+                18687746,
+                18554230,
+                17457612,
+                16713795,
+                18998690,
+                16871589,
+                17229002,
+                17411196,
+                17241988,
+                17246395,
+                18020598,
+                19662028,
+                17478163,
+                16976695,
+                18342051,
+                18324308,
+                19575521
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 152,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 24.0311145,
+              "p95_ms": 26.958494,
+              "samples_ns": [
+                22896412,
+                23385139,
+                25965913,
+                24973250,
+                26958494,
+                23294221,
+                23350300,
+                23880012,
+                21948235,
+                24823304,
+                25535386,
+                23395397,
+                27651556,
+                23938022,
+                23520317,
+                25800968,
+                26017931,
+                23781568,
+                26958397,
+                24124207
+              ]
+            }
+          }
+        },
+        {
+          "workload": "100%",
+          "params": [
+            0,
+            10000
+          ],
+          "selectivity": 1.0,
+          "matched_rows": 500000,
+          "sum_amount_cents": 50067278122,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 9.695666925054603,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 205,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 27.9315155,
+              "p95_ms": 30.051265,
+              "samples_ns": [
+                29090247,
+                27911064,
+                26981344,
+                30051265,
+                27033717,
+                29309373,
+                28380946,
+                27302707,
+                27228715,
+                28976100,
+                27986670,
+                31422533,
+                27005547,
+                27711474,
+                29577214,
+                25488033,
+                27951967,
+                29932314,
+                27315730,
+                27102947
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 152,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 270.814671,
+              "p95_ms": 299.728987,
+              "samples_ns": [
+                264991223,
+                268691477,
+                261140203,
+                283560216,
+                271330524,
+                262710171,
+                285387610,
+                270298818,
+                268950280,
+                260497500,
+                272829740,
+                281168375,
+                265442494,
+                267177987,
+                289451257,
+                269252823,
+                275363639,
+                298560824,
+                309771125,
+                299728987
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "row_count": 1000000,
+      "rows_per_bucket": 100,
+      "logical_rows_sha256": "f64b1997870175609ac0d30807467ef0a95540b37b87e1fca858ab6ccfb2c836",
+      "variants": {
+        "without_index": {
+          "indexes": [],
+          "size_bytes": 23293952,
+          "row_count": 1000000,
+          "database": "data/1000000/without_index.sqlite3"
+        },
+        "with_index": {
+          "indexes": [
+            "idx_orders_customer_bucket"
+          ],
+          "size_bytes": 34299904,
+          "row_count": 1000000,
+          "database": "data/1000000/with_index.sqlite3"
+        }
+      },
+      "workloads": [
+        {
+          "workload": "0.01%",
+          "params": [
+            0,
+            1
+          ],
+          "selectivity": 0.0001,
+          "matched_rows": 100,
+          "sum_amount_cents": 10054685,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.0021880207111795464,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 215,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 31.1061955,
+              "p95_ms": 32.448309,
+              "samples_ns": [
+                30849060,
+                30664401,
+                34008971,
+                32448309,
+                31224906,
+                31722956,
+                30987485,
+                30154515,
+                30537290,
+                30581206,
+                31514246,
+                30158329,
+                32138809,
+                32351894,
+                30868083,
+                32413522,
+                31842430,
+                30813337,
+                31727507,
+                29507200
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 162,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.068061,
+              "p95_ms": 0.121797,
+              "samples_ns": [
+                37559,
+                102354,
+                33270,
+                119531,
+                34614,
+                98186,
+                27833,
+                108272,
+                34735,
+                101469,
+                31269,
+                105917,
+                32136,
+                107662,
+                33981,
+                235832,
+                37936,
+                99016,
+                33783,
+                121797
+              ]
+            }
+          }
+        },
+        {
+          "workload": "0.1%",
+          "params": [
+            0,
+            10
+          ],
+          "selectivity": 0.001,
+          "matched_rows": 1000,
+          "sum_amount_cents": 100574408,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.014558272346986282,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 215,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 31.127732,
+              "p95_ms": 32.58701,
+              "samples_ns": [
+                31778413,
+                30142603,
+                31339167,
+                32044688,
+                30514098,
+                31483922,
+                31328458,
+                29328374,
+                29928411,
+                31348144,
+                32587010,
+                30927006,
+                30196358,
+                30527878,
+                29647907,
+                30701084,
+                32933224,
+                32408001,
+                30281725,
+                32317939
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 162,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 0.453166,
+              "p95_ms": 0.612193,
+              "samples_ns": [
+                526192,
+                403864,
+                453620,
+                400878,
+                528766,
+                458609,
+                902708,
+                421742,
+                554348,
+                612193,
+                563597,
+                452712,
+                420967,
+                418064,
+                442423,
+                423296,
+                470341,
+                391891,
+                517524,
+                379405
+              ]
+            }
+          }
+        },
+        {
+          "workload": "1%",
+          "params": [
+            0,
+            100
+          ],
+          "selectivity": 0.01,
+          "matched_rows": 10000,
+          "sum_amount_cents": 1011112038,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 0.1656950687228125,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 215,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 30.6746395,
+              "p95_ms": 32.094815,
+              "samples_ns": [
+                30084025,
+                31023143,
+                30732083,
+                28901663,
+                31274759,
+                30567116,
+                29440068,
+                29729167,
+                30228722,
+                30617196,
+                31472498,
+                30377663,
+                32204009,
+                29934364,
+                31829474,
+                31402517,
+                30985893,
+                31372001,
+                30616375,
+                32094815
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 162,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 5.0826365,
+              "p95_ms": 5.843809,
+              "samples_ns": [
+                4863518,
+                4899599,
+                5309204,
+                5223824,
+                5089735,
+                4615239,
+                4666541,
+                5416616,
+                5290972,
+                4756833,
+                5852447,
+                5000922,
+                4489050,
+                4913555,
+                5436812,
+                5426952,
+                4884917,
+                5843809,
+                5075538,
+                5330162
+              ]
+            }
+          }
+        },
+        {
+          "workload": "10%",
+          "params": [
+            0,
+            1000
+          ],
+          "selectivity": 0.1,
+          "matched_rows": 100000,
+          "sum_amount_cents": 10002296619,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 1.4602760248769768,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 215,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 35.8886855,
+              "p95_ms": 37.851603,
+              "samples_ns": [
+                35449743,
+                34573255,
+                33313484,
+                34645118,
+                34754068,
+                36550038,
+                36715343,
+                35736180,
+                36041191,
+                37254248,
+                36507248,
+                35204998,
+                35341480,
+                37481914,
+                38499159,
+                34994074,
+                33164974,
+                37851603,
+                36955594,
+                36541152
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 162,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 52.407387,
+              "p95_ms": 54.042872,
+              "samples_ns": [
+                51624279,
+                52096062,
+                52212074,
+                52641305,
+                50477944,
+                51764938,
+                51545922,
+                51179469,
+                54042872,
+                53033753,
+                52421572,
+                52057746,
+                53823596,
+                52854070,
+                53865047,
+                52474923,
+                54957638,
+                52393202,
+                53880246,
+                51982204
+              ]
+            }
+          }
+        },
+        {
+          "workload": "100%",
+          "params": [
+            0,
+            10000
+          ],
+          "selectivity": 1.0,
+          "matched_rows": 1000000,
+          "sum_amount_cents": 100093698929,
+          "results_equal": true,
+          "p50_indexed_over_unindexed": 10.44149699583203,
+          "variants": {
+            "without_index": {
+              "plan": [
+                {
+                  "id": 3,
+                  "parent": 0,
+                  "aux": 215,
+                  "detail": "SCAN orders"
+                }
+              ],
+              "p50_ms": 50.334569,
+              "p95_ms": 52.682853,
+              "samples_ns": [
+                50626480,
+                52082138,
+                49657795,
+                51175358,
+                50298018,
+                51334203,
+                48935367,
+                48248468,
+                49276209,
+                49437296,
+                50371120,
+                49270615,
+                48712135,
+                49761168,
+                52191280,
+                52682853,
+                50968363,
+                51011239,
+                49623274,
+                66368391
+              ]
+            },
+            "with_index": {
+              "plan": [
+                {
+                  "id": 4,
+                  "parent": 0,
+                  "aux": 162,
+                  "detail": "SEARCH orders USING INDEX idx_orders_customer_bucket (customer_bucket>? AND customer_bucket<?)"
+                }
+              ],
+              "p50_ms": 525.568251,
+              "p95_ms": 565.605267,
+              "samples_ns": [
+                524059741,
+                522514536,
+                561193005,
+                544126073,
+                517504171,
+                522086115,
+                515147063,
+                523988593,
+                527076761,
+                510821398,
+                565605267,
+                520084910,
+                544597573,
+                528139769,
+                519698723,
+                529652045,
+                523833621,
+                540645564,
+                543321971,
+                814767484
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

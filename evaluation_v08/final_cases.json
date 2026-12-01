@@ -1,0 +1,94 @@
+[
+  {
+    "id": "direct-002",
+    "category": "direct",
+    "question": "请把这句英文翻译成中文，只给译文：The meeting starts at nine.",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": ["译文表达会议九点开始。"]
+  },
+  {
+    "id": "direct-003",
+    "category": "direct",
+    "question": "请把“明天之前发给我”改成一句更礼貌的中文，保留原来的截止时间。",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": ["措辞更礼貌，仍要求明天之前发送。"]
+  },
+  {
+    "id": "direct-004",
+    "category": "direct",
+    "question": "请用一句话概括下面两句：项目周一启动。团队将在周五检查进度。",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": ["用一句话保留周一启动和周五检查进度两个事实。"]
+  },
+  {
+    "id": "direct-005",
+    "category": "direct",
+    "question": "用一句简单的中文解释，为什么做项目之前应先把需求写清楚？",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": ["说清楚明确需求如何帮助各方理解目标、减少返工或验证结果。"]
+  },
+  {
+    "id": "edge-002",
+    "category": "edge",
+    "execution": "offline",
+    "question": 123,
+    "expected_http_status": 422,
+    "expected_agent_status": null,
+    "expected_model_calls": 0,
+    "expected_tool_calls": 0,
+    "expected_validation_error": "string_type",
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": []
+  },
+  {
+    "id": "edge-003",
+    "category": "edge",
+    "execution": "offline",
+    "question": "请查询 Books 数据集的模拟实验记录。",
+    "expected_http_status": 200,
+    "expected_agent_status": "tool_error",
+    "expected_model_calls": 2,
+    "expected_tool_calls": 1,
+    "expected_events": [
+      {"event": "tool.exception", "tool": "query_by_dataset", "error_type": "OperationalError"},
+      {"event": "tool.finished", "tool": "query_by_dataset", "status": "error", "error_code": "database_query_failed"}
+    ],
+    "required_tools": [],
+    "allowed_tools": ["query_by_dataset"],
+    "manual_review": []
+  },
+  {
+    "id": "edge-004",
+    "category": "edge",
+    "execution": "offline",
+    "question": "你好，请用一句中文介绍自己，用于模型超时测试。",
+    "expected_http_status": 504,
+    "expected_agent_status": "timeout",
+    "expected_model_calls": 1,
+    "expected_tool_calls": 0,
+    "expected_events": [
+      {"event": "model.finished", "status": "error", "error_type": "APITimeoutError"}
+    ],
+    "required_tools": [],
+    "allowed_tools": [],
+    "manual_review": []
+  },
+  {
+    "id": "edge-005",
+    "category": "edge",
+    "execution": "offline",
+    "question": "请使用减法工具计算，用于模型轮数上限测试。",
+    "expected_http_status": 200,
+    "expected_agent_status": "round_limit",
+    "expected_model_calls": 5,
+    "expected_tool_calls": 4,
+    "required_tools": ["subtract"],
+    "allowed_tools": ["subtract"],
+    "manual_review": []
+  }
+]

@@ -1,0 +1,976 @@
+{
+  "method": "bm25",
+  "k1": 1.2,
+  "b": 0.75,
+  "tokenizer": "NFKC/casefold, ASCII words and Han bigrams",
+  "split": "test",
+  "test_sha256": "c0d90e28589a1b287d09dd4f5f3124578663449799761a22974efc2c72886d16",
+  "report_depth": 3,
+  "corpus_documents": 12,
+  "corpus_chunks": 36,
+  "chunk_chars": 350,
+  "corpus_sha256_by_file": {
+    "b_plus_tree.md": "69d983fb048529474a9b8eb0088fc7c72a8d667b4f3df58fd2f56d282c7dd05d",
+    "learned_index.md": "9d5d571b66b5a679df8148ad6a08b399a564de6c79ca922432ffdcc63518cf75",
+    "lsm_tree.md": "243b054d89d383f82d3683ea516e8b97eb0800f3166bf14cf95e3de9208edd15",
+    "postgres_index_only.md": "ba3145ad8a75c7ddb1e71f1354e59ecd2281ebf8bc6715fa97d57591a1f85c21",
+    "postgres_index_types.md": "2c8e9a28b50d1bac560b87e4a9eb93db95af65056bd0be5119270cc0167487a7",
+    "postgres_mvcc_vacuum.md": "d76ef883760b68d67c98dc2d49b072a02c3999fa4dbfeca607a4b6add79cb2b7",
+    "postgres_partition_pruning.md": "5b84867c398bff4a8dae84ec8f6c3fb44ab2a64ae69082959fc8751a382f2fb5",
+    "range_query.md": "faed57bdc7a964743b217956e25e404c1b60deac5c72198a94fa0d7385d4f29b",
+    "rocksdb_bloom_filter.md": "5a58994530412c7d19aa85c7818d7e10014fe0424cfae53f23436bc29bcb4134",
+    "rocksdb_compaction_styles.md": "aabac2c1f0c9a32e485e9840e52c9ae6bfb742553967172725f5e5978ae9ad8a",
+    "sqlite_explain.md": "8ec348a938857cdfa4cacbdd30de91bef83939675959da012f3e850a1765f593",
+    "sqlite_query_planner.md": "0c605860d82e185a9da8cf8cf0e1e288408b869d2f9be1e893f2c278d1e121c4"
+  },
+  "runtime": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.13.5",
+    "packages": {}
+  },
+  "build_index_ms": 3.604,
+  "latency_scope": "top-3 retrieval including query tokenization, after initialization",
+  "summary": {
+    "total_cases": 20,
+    "answerable_cases": 18,
+    "insufficient_cases": 2,
+    "hit_at_1_count": 16,
+    "hit_at_3_count": 17,
+    "hit_rate_at_1": 0.8888888888888888,
+    "hit_rate_at_3": 0.9444444444444444,
+    "mrr_at_3": 0.9166666666666666,
+    "multi_evidence_cases": 4,
+    "multi_coverage_at_1": 0.5,
+    "multi_coverage_at_3": 0.875,
+    "multi_complete_at_3_count": 3,
+    "latency_p50_ms": 0.038,
+    "latency_p95_ms": 0.108
+  },
+  "cases": [
+    {
+      "id": "test-01",
+      "type": "keyword",
+      "question": "SQLite 的 EXPLAIN QUERY PLAN 中，SCAN 和 SEARCH 分别表示访问多少范围的行？",
+      "targets": [
+        {
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "supports": "SCAN 是全范围遍历，SEARCH 表示只访问一部分行。"
+        }
+      ],
+      "retrieval_ms": 0.032,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "score": 27.240421498691802
+        },
+        {
+          "rank": 2,
+          "filename": "range_query.md",
+          "chunk_id": 1,
+          "score": 6.545842026919335
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "score": 6.536450507372479
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-02",
+      "type": "similar",
+      "question": "看到 USING INDEX 就能断定 SQLite 查询完全由该索引提供结果吗？哪个计划标记能说明覆盖索引优化？",
+      "targets": [
+        {
+          "filename": "sqlite_explain.md",
+          "chunk_id": 2,
+          "supports": "USING COVERING INDEX 指优化适用，可省去读原表，普通 USING INDEX 只指使用了索引。"
+        }
+      ],
+      "retrieval_ms": 0.084,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 2,
+          "score": 29.241458265703866
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "score": 7.881218131687264
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "score": 6.986483362552034
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-03",
+      "type": "bilingual",
+      "question": "USE TEMP B-TREE FOR ORDER BY 表明 SQLite 走了哪一步，什么情况下能省掉这步？",
+      "targets": [
+        {
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "supports": "为排序使用临时 B-tree，可由提供所需顺序的索引访问路径避免。"
+        }
+      ],
+      "retrieval_ms": 0.04,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "score": 24.529607707495877
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "score": 7.788242244759211
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 2,
+          "score": 5.764272507469048
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-04",
+      "type": "multi_evidence",
+      "question": "SQLite 的计划同时有一行 SEARCH 和一行 USE TEMP B-TREE FOR ORDER BY，这两行各告诉你什么？",
+      "targets": [
+        {
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "supports": "SEARCH 描述限定行访问范围。"
+        },
+        {
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "supports": "临时 B-tree 行说明还要单独完成 ORDER BY。"
+        }
+      ],
+      "retrieval_ms": 0.037,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 3,
+          "score": 26.91054195608303
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 2,
+          "score": 15.49239917638274
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "score": 5.985250819010922
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-05",
+      "type": "paraphrase",
+      "question": "在 PostgreSQL 中我明明改掉了一行，为什么其他事务有时还能看到原来的内容？",
+      "targets": [
+        {
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 1,
+          "supports": "MVCC 保留仍可能对其他事务可见的旧行版本。"
+        }
+      ],
+      "retrieval_ms": 0.03,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 1,
+          "score": 12.062627052005297
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "score": 4.359783078122324
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": 4.309040578039286
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-06",
+      "type": "similar",
+      "question": "普通 VACUUM 清理出空间后，为什么数据文件大小通常看起来没变？有没有可还给系统的例外？",
+      "targets": [
+        {
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 2,
+          "supports": "通常在文件内标为可复用，表尾整段空页满足锁条件时可能截断。"
+        }
+      ],
+      "retrieval_ms": 0.04,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": 20.052794870646665
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 2,
+          "score": 18.931226284926407
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "score": 4.566294557622727
+        }
+      ],
+      "at_1": {
+        "first_rank": null,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "coverage": 0.0,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 2,
+        "hit": 1,
+        "reciprocal_rank": 0.5,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-07",
+      "type": "keyword",
+      "question": "PostgreSQL 的 VACUUM FULL 怎样缩小表文件，运行期间为什么还需要额外磁盘空间？",
+      "targets": [
+        {
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "supports": "重写成紧凑的新表，操作期间需要保留旧文件和新副本。"
+        }
+      ],
+      "retrieval_ms": 0.045,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": 27.173035095469082
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 2,
+          "score": 8.436434345652032
+        },
+        {
+          "rank": 3,
+          "filename": "lsm_tree.md",
+          "chunk_id": 2,
+          "score": 7.656448904969565
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-08",
+      "type": "multi_evidence",
+      "question": "表里经常更新记录导致文件增大。比较普通 VACUUM 和 VACUUM FULL 在空间去向与主要代价上的区别。",
+      "targets": [
+        {
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 2,
+          "supports": "普通清理后通常留在表内复用，满足条件可截断表尾。"
+        },
+        {
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "supports": "FULL 重写表，把清出的空间交还给系统，需要额外空间和排他锁。"
+        }
+      ],
+      "retrieval_ms": 0.031,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": 14.522667239463086
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 2,
+          "score": 9.653100337537257
+        },
+        {
+          "rank": 3,
+          "filename": "lsm_tree.md",
+          "chunk_id": 1,
+          "score": 7.982912546483483
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-09",
+      "type": "keyword",
+      "question": "PostgreSQL 的 index-only scan 对访问方法以及查询所需的列有什么前提？",
+      "targets": [
+        {
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "supports": "索引类型能返回列值，查询需要的列都能从索引取得。"
+        }
+      ],
+      "retrieval_ms": 0.034,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": 30.851138740479946
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "score": 10.795028510425276
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "score": 8.72763235144112
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-10",
+      "type": "paraphrase",
+      "question": "PostgreSQL 已经从索引拿到所需列值，为什么有时还是会去读原来的数据页？",
+      "targets": [
+        {
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "supports": "对应堆页全可见位未设置时，需要回表判断行对当前快照是否可见。"
+        }
+      ],
+      "retrieval_ms": 0.988,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": 6.699607355525245
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 2,
+          "score": 5.892853906498555
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "score": 4.313880703882385
+        }
+      ],
+      "at_1": {
+        "first_rank": null,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "coverage": 0.0,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": null,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "coverage": 0.0,
+        "all_targets_found": false
+      }
+    },
+    {
+      "id": "test-11",
+      "type": "bilingual",
+      "question": "对于 CREATE UNIQUE INDEX idx ON tab(x) INCLUDE (y)，payload column y 会参与索引导航和唯一性约束吗？",
+      "targets": [
+        {
+          "filename": "postgres_index_only.md",
+          "chunk_id": 3,
+          "supports": "y 是索引可返回的负载列，导航和唯一性针对 x。"
+        }
+      ],
+      "retrieval_ms": 0.108,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 3,
+          "score": 44.87845758771527
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 2,
+          "score": 3.9934261111198097
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": 2.728080921544829
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-12",
+      "type": "multi_evidence",
+      "question": "PostgreSQL 查询的列都存在索引中，判断能否免读堆页还要满足哪些前提，并检查哪个标记？",
+      "targets": [
+        {
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "supports": "索引访问方法能提供值，查询所需列能从索引取得。"
+        },
+        {
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "supports": "检查堆页的全可见位，未置位仍读堆页。"
+        }
+      ],
+      "retrieval_ms": 0.056,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 2,
+          "score": 13.438056192521426
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_only.md",
+          "chunk_id": 1,
+          "score": 11.249964170373147
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 1,
+          "score": 6.039987638833525
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-13",
+      "type": "paraphrase",
+      "question": "按月份做声明式分区后，查询条件只落在一个月。如果分区键没建索引，优化器还能跳过其他月份吗？",
+      "targets": [
+        {
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "supports": "可用谓词和分区边界排除不匹配月份，无需分区键索引。"
+        }
+      ],
+      "retrieval_ms": 0.048,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "score": 20.205227728757816
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "score": 8.95196902170826
+        },
+        {
+          "rank": 3,
+          "filename": "range_query.md",
+          "chunk_id": 1,
+          "score": 6.125729652245181
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-14",
+      "type": "bilingual",
+      "question": "PostgreSQL 的 partition pruning 能等 prepared statement 的参数值在执行时确定后再做吗？",
+      "targets": [
+        {
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 2,
+          "supports": "参数值可能在执行初始化或执行过程中用于裁剪。"
+        }
+      ],
+      "retrieval_ms": 0.033,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 2,
+          "score": 14.349944949894713
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "score": 7.814411057088584
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": 6.752466363736317
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-15",
+      "type": "multi_evidence",
+      "question": "先跳过不相关的月份，再决定对剩下的单个月份用索引还是顺序读。PostgreSQL 分别依据什么判断？",
+      "targets": [
+        {
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "supports": "查询过滤条件与分区边界决定排除哪些分区。"
+        },
+        {
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 3,
+          "supports": "估计分区内要读的比例决定索引或顺序扫描等访问方式。"
+        }
+      ],
+      "retrieval_ms": 0.042,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 3,
+          "score": 10.591042831050773
+        },
+        {
+          "rank": 2,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 2,
+          "score": 9.015254952222918
+        },
+        {
+          "rank": 3,
+          "filename": "sqlite_explain.md",
+          "chunk_id": 1,
+          "score": 7.916184848463184
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 0.5,
+        "all_targets_found": false
+      }
+    },
+    {
+      "id": "test-16",
+      "type": "similar",
+      "question": "布隆过滤器提示键可能在 SST 里，可以直接判定该 SST 恰好包含它吗？若提示不在呢？",
+      "targets": [
+        {
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "supports": "阳性可能是假阳性，要实际验证。阴性可跳过 SST。"
+        }
+      ],
+      "retrieval_ms": 0.041,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "score": 21.66468101053282
+        },
+        {
+          "rank": 2,
+          "filename": "b_plus_tree.md",
+          "chunk_id": 2,
+          "score": 8.109132013541679
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_index_types.md",
+          "chunk_id": 3,
+          "score": 7.716487906303648
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-17",
+      "type": "bilingual",
+      "question": "RocksDB 的 whole-key Bloom filter 和 prefix Bloom filter 分别能辅助哪类检索？",
+      "targets": [
+        {
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 2,
+          "supports": "全键过滤用于点查，前缀过滤在适用条件下辅助前缀 Seek。"
+        }
+      ],
+      "retrieval_ms": 0.024,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 2,
+          "score": 16.046927804535148
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "score": 6.734510484267652
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 3,
+          "score": 6.20251490571648
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-18",
+      "type": "paraphrase",
+      "question": "为了减少点查误判想给过滤器更多空间。提高每个键所用位数，会怎样影响误判和内存？",
+      "targets": [
+        {
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 3,
+          "supports": "每键位数增加通常减少误判，过滤器会占用更多空间。"
+        }
+      ],
+      "retrieval_ms": 0.036,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 3,
+          "score": 34.19616729794741
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 1,
+          "score": 10.082763932669726
+        },
+        {
+          "rank": 3,
+          "filename": "rocksdb_bloom_filter.md",
+          "chunk_id": 2,
+          "score": 9.049615181389928
+        }
+      ],
+      "at_1": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      },
+      "at_3": {
+        "first_rank": 1,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "coverage": 1.0,
+        "all_targets_found": true
+      }
+    },
+    {
+      "id": "test-19",
+      "type": "insufficient",
+      "question": "请给出线上订单表过去七天每次 VACUUM FULL 的开始时间和锁等待秒数。",
+      "targets": [],
+      "retrieval_ms": 0.02,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_mvcc_vacuum.md",
+          "chunk_id": 3,
+          "score": 8.237945805174109
+        },
+        {
+          "rank": 2,
+          "filename": "rocksdb_compaction_styles.md",
+          "chunk_id": 2,
+          "score": 7.942527739490885
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 2,
+          "score": 5.579069853906029
+        }
+      ],
+      "at_1": null,
+      "at_3": null
+    },
+    {
+      "id": "test-20",
+      "type": "insufficient",
+      "question": "按月份分区后，某次线上查询裁剪了多少分区、节约了多少毫秒？请给出两个实测数字。",
+      "targets": [],
+      "retrieval_ms": 0.029,
+      "ranking": [
+        {
+          "rank": 1,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 1,
+          "score": 8.666872661284398
+        },
+        {
+          "rank": 2,
+          "filename": "sqlite_query_planner.md",
+          "chunk_id": 3,
+          "score": 7.602691894290944
+        },
+        {
+          "rank": 3,
+          "filename": "postgres_partition_pruning.md",
+          "chunk_id": 2,
+          "score": 7.539072762661398
+        }
+      ],
+      "at_1": null,
+      "at_3": null
+    }
+  ]
+}
